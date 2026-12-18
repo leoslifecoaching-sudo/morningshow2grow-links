@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MorningShow2Grow Links</title>
-<meta name="claude:search" content="Eine mobile Link-in-Bio-Seite im grün-weißen MorningShow2Grow-Design mit Löwen-Logo, Wortmarke und dem Zusatz Independent Media, Wide Awake. Besucher buchen einen Call, holen ein kostenloses Produkt oder springen zu YouTube, Instagram und einer Unterstützen-Seite. Große runde Buttons, ähnlich wie Linktree.">
+<meta name="claude:search" content="Eine zweisprachige Link-in-Bio-Seite (Englisch und Deutsch umschaltbar) im grün-weißen MorningShow2Grow-Design mit Löwen-Logo, Wortmarke und dem Zusatz Independent Media, Wide Awake. Besucher buchen einen kostenlosen Call, später ein bezahltes 1:1-Coaching, unterstützen die Show oder springen zu YouTube und Instagram. Große runde Buttons, ähnlich wie Linktree.">
 <link rel="icon" href="assets/09-loewe-rund-gruen.png">
 <style>
 @font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(fonts/anton-latin.woff2) format("woff2")}
@@ -13,69 +13,63 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
-header{background:var(--g);color:#fff;padding:40px max(5vw,16px) 64px;display:grid;justify-items:center;gap:20px;text-align:center}
+header{position:relative;background:var(--g);color:#fff;padding:40px max(5vw,16px) 64px;display:grid;justify-items:center;gap:20px;text-align:center}
 header .lion{width:min(40vw,150px);border-radius:50%}
 header .wm{width:min(84vw,440px)}
-header p{margin:0;max-width:32ch;opacity:.92}
-header .tag{font:400 clamp(22px,5vw,28px)/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;opacity:1}
+header .tag{margin:0;font:400 clamp(22px,5vw,28px)/1.1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.lang{position:absolute;top:12px;right:max(16px,3vw);display:flex;border:1.5px solid #ffffff8c;border-radius:22px;overflow:hidden}
+.lang button{min-width:48px;min-height:40px;border:0;background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--g)}
+.lang button:focus-visible,.wwm:focus-visible,nav a:focus-visible{outline:3px solid #f6c38b;outline-offset:3px}
 .wwm{display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-decoration:none;font:600 17px Inter,sans-serif;min-height:44px;padding:4px 12px;border-radius:22px}
 .wwm svg{width:26px;height:26px}
-.wwm:focus-visible{outline:3px solid #f6c38b;outline-offset:3px}
-html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 main{max-width:520px;margin:-36px auto 0;padding:0 max(16px,5vw) 40px;position:relative}
 nav{display:grid;gap:12px}
 nav a{display:flex;align-items:center;gap:14px;min-height:66px;padding:12px 20px;border-radius:33px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font:600 17px Inter,sans-serif;box-shadow:0 2px 10px #0c16100f;transition:transform .15s}
 nav a:hover{transform:translateY(-2px);border-color:var(--g2)}
-nav a:focus-visible{outline:3px solid #f6c38b;outline-offset:3px}
 nav a.main{background:var(--ink);border-color:var(--ink);color:var(--bg);min-height:74px}
 nav a.main svg{color:var(--g2)}
 nav a small{display:block;font:400 14px Inter,sans-serif;opacity:.75}
 nav svg{flex:none;width:28px;height:28px;color:var(--g)}
-.note{font-size:13px;color:var(--mut);text-align:center;margin-top:18px}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--mut)}
 footer a{color:inherit;margin:0 10px}
 h2{font:400 28px/1.1 Anton,Impact,sans-serif;margin:0 0 8px}
 dialog{max-width:560px;width:calc(100% - 32px);border:0;border-radius:20px;padding:24px;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0009}
 dialog button{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--g);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
-.blank{display:inline-block;min-width:12em;border-bottom:1px dashed var(--mut);color:var(--mut)}
-@media(prefers-reduced-motion:reduce){nav a{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a{transition:none}}
 </style>
 </head>
 <body>
 <header>
-<img class="lion" src="assets/10-loewe-rund-weiss.png" alt="MorningShow2Grow Löwe">
+<div class="lang" role="group" aria-label="Language"><button id="l-en" type="button">EN</button><button id="l-de" type="button">DE</button></div>
+<img class="lion" src="assets/10-loewe-rund-weiss.png" alt="MorningShow2Grow lion">
 <img class="wm" src="assets/01-wortmarke-weiss.png" alt="MORNINGSHOW2GROW">
 <p class="tag">Independent Media · Wide Awake</p>
-<a class="wwm" href="#links">Work with me<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+<a class="wwm" href="#links"><span data-t="wwm">Work with me</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
 </header>
 <main>
 <nav id="links"></nav>
 <footer>
-<a href="#impressum" id="oi">Impressum</a><a href="#datenschutz" id="od">Datenschutz</a>
+<a href="#impressum" id="oi" data-t="imp">Legal notice</a><a href="#datenschutz" id="od" data-t="priv">Privacy</a>
 <p>© <span id="yr"></span> MorningShow2Grow</p>
 </footer>
 </main>
 
 <dialog id="impressum">
-<h2>Impressum</h2>
-<p><b>Angaben gemäß § 5 DDG</b><br>Leon Fischer<br>Herrenstraße 30a<br>21698 Harsefeld<br>Deutschland</p>
-<p><b>Kontakt</b><br>E-Mail: <a href="mailto:leoslife.coaching@gmail.com">leoslife.coaching@gmail.com</a></p>
-<p><b>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</b><br>Leon Fischer, Anschrift wie oben</p>
-<button id="ci">Schließen</button>
+<h2 data-t="imp">Legal notice</h2>
+<p><b data-t="impl">Information pursuant to § 5 DDG</b><br>Leon Fischer<br>Herrenstraße 30a<br>21698 Harsefeld<br>Germany</p>
+<p><b data-t="cont">Contact</b><br>E-Mail: <a href="mailto:leoslife.coaching@gmail.com">leoslife.coaching@gmail.com</a></p>
+<p><b data-t="resp">Responsible for content pursuant to § 18 (2) MStV</b><br>Leon Fischer, <span data-t="addr">address as above</span></p>
+<button id="ci" data-t="close">Close</button>
 </dialog>
 <dialog id="datenschutz">
-<h2>Datenschutz</h2>
-<p><b>Verantwortlicher</b><br>Leon Fischer, Herrenstraße 30a, 21698 Harsefeld, leoslife.coaching@gmail.com</p>
-<p><b>Hosting</b><br>Diese Seite wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der Datenschutzerklärung von GitHub.</p>
-<p><b>Keine Cookies, kein Tracking</b><br>Diese Seite setzt keine Cookies, nutzt keine Analyse-Tools und lädt Schriften von diesem Server, nicht von Google.</p>
-<p><b>Zahlungen</b><br>Bezahlte Coachings und Unterstützungen laufen über Stripe (Stripe Payments Europe Ltd., Irland). Dort gibst du deine Zahlungsdaten direkt ein; ich erhalte Name, E-Mail und Zahlungsstatus, um die Buchung abzuwickeln und meine gesetzlichen Aufbewahrungspflichten zu erfüllen (Art. 6 Abs. 1 lit. b und c DSGVO).</p>
-<p><b>Externe Links</b><br>Die Buttons führen zu Google Kalender (Terminbuchung), Stripe (Zahlung), YouTube und Instagram. Erst wenn du darauf tippst, verlässt du diese Seite, und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
-<p><b>Deine Rechte</b><br>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Schreib dafür einfach an die E-Mail oben.</p>
-<button id="cd">Schließen</button>
+<h2 data-t="priv">Privacy</h2>
+<div id="ptext"></div>
+<button id="cd" data-t="close">Close</button>
 </dialog>
 
 <script>
@@ -88,24 +82,54 @@ yt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
 heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>'
 };
-// Ziel-Links hier eintragen. Buttons mit h:'#' bleiben ausgeblendet.
-// COACHING_LINK und SUPPORT_LINK = Stripe-Bezahllinks
+// Buttons: Texte und Links je Sprache. Ein Link '#' blendet den Button in dieser Sprache aus.
+// Stripe-Bezahllinks (Coaching, Support, später Liberation) hier je Sprache eintragen.
 const links=[
-{t:'Let\'s Connect',s:'Book a free call',h:'https://calendar.app.google/s8hYeqMk1ioLq91x6',i:'cal',m:1},
-{t:'1:1 Coaching',s:'Up to 120 min · book and pay',h:'#',i:'bag'},
-{t:'YouTube',s:'MorningShow2Grow',h:'https://www.youtube.com/channel/UC41dhptkcDKRw36SnYWSNog',i:'yt'},
-{t:'Instagram',s:'@leo.fischer98',h:'https://www.instagram.com/leo.fischer98/',i:'ig'},
-{t:'Support the show',s:'Any amount you like',h:'#',i:'heart'},
-{t:'Free Product',s:'Coming soon',h:'#',i:'gift'}
+{i:'cal',m:1,en:{t:'Let\'s Connect',s:'Book a free call',h:'https://calendar.app.google/s8hYeqMk1ioLq91x6'},de:{t:'Let\'s Connect',s:'Kostenlosen Call buchen',h:'https://calendar.app.google/s8hYeqMk1ioLq91x6'}},
+{i:'bag',en:{t:'1:1 Coaching',s:'Up to 120 min · book and pay',h:'#'},de:{t:'1:1 Coaching',s:'Bis zu 120 Min · buchen und bezahlen',h:'#'}},
+{i:'gift',en:{t:'Liberation',s:'Modules and program',h:'#'},de:{t:'Liberation',s:'Module und Programm',h:'#'}},
+{i:'yt',en:{t:'YouTube',s:'MorningShow2Grow',h:'https://www.youtube.com/channel/UC41dhptkcDKRw36SnYWSNog'},de:{t:'YouTube',s:'MorningShow2Grow',h:'https://www.youtube.com/channel/UC41dhptkcDKRw36SnYWSNog'}},
+{i:'ig',en:{t:'Instagram',s:'@leo.fischer98',h:'https://www.instagram.com/leo.fischer98/'},de:{t:'Instagram',s:'@leo.fischer98',h:'https://www.instagram.com/leo.fischer98/'}},
+{i:'heart',en:{t:'Support the show',s:'Any amount you like',h:'#'},de:{t:'Show unterstützen',s:'Betrag frei wählbar',h:'#'}}
 ];
-// Buttons ohne Ziel (h:'#') bleiben ausgeblendet, bis der Link da ist
-document.getElementById('links').innerHTML=links.filter(l=>l.h!=='#').map(l=>`<a href="${l.h}" class="${l.m?'main':''}" rel="noopener">${ic[l.i]}<span>${l.t}<small>${l.s}</small></span></a>`).join('');
-document.getElementById('yr').textContent=new Date().getFullYear();
-for(const [o,c,d] of [['oi','ci','impressum'],['od','cd','datenschutz']]){
-document.getElementById(o).addEventListener('click',e=>{e.preventDefault();document.getElementById(d).showModal()});
-document.getElementById(c).addEventListener('click',()=>document.getElementById(d).close());
+const T={
+en:{wwm:'Work with me',imp:'Legal notice',priv:'Privacy',impl:'Information pursuant to § 5 DDG (German law)',cont:'Contact',resp:'Responsible for content pursuant to § 18 (2) MStV',addr:'address as above',close:'Close'},
+de:{wwm:'Work with me',imp:'Impressum',priv:'Datenschutz',impl:'Angaben gemäß § 5 DDG',cont:'Kontakt',resp:'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',addr:'Anschrift wie oben',close:'Schließen'}
+};
+const P={
+en:[['Controller','Leon Fischer, Herrenstraße 30a, 21698 Harsefeld, Germany, leoslife.coaching@gmail.com'],
+['Hosting','This site is served by GitHub Pages (GitHub Inc., USA). When you open it, GitHub processes technically necessary data such as your IP address to deliver the site and protect it from abuse (Art. 6(1)(f) GDPR). See GitHub\'s privacy statement for details.'],
+['No cookies, no tracking','This site sets no cookies, uses no analytics and loads its fonts from this server, not from Google. Your language choice is stored only in your own browser.'],
+['Payments','Paid coaching and support payments are handled by Stripe (Stripe Payments Europe Ltd., Ireland). You enter your payment details directly with Stripe; I receive your name, email and payment status to handle your booking and meet legal record-keeping duties (Art. 6(1)(b) and (c) GDPR).'],
+['External links','The buttons lead to Google Calendar (booking), Stripe (payment), YouTube and Instagram. Only when you tap them do you leave this site, and the privacy terms of that provider apply.'],
+['Your rights','You have the right to access, rectification, erasure, restriction of processing, objection and data portability, and to lodge a complaint with a data protection authority. Just write to the email above.']],
+de:[['Verantwortlicher','Leon Fischer, Herrenstraße 30a, 21698 Harsefeld, leoslife.coaching@gmail.com'],
+['Hosting','Diese Seite wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der Datenschutzerklärung von GitHub.'],
+['Keine Cookies, kein Tracking','Diese Seite setzt keine Cookies, nutzt keine Analyse-Tools und lädt Schriften von diesem Server, nicht von Google. Deine Sprachwahl wird nur in deinem eigenen Browser gespeichert.'],
+['Zahlungen','Bezahlte Coachings und Unterstützungen laufen über Stripe (Stripe Payments Europe Ltd., Irland). Dort gibst du deine Zahlungsdaten direkt ein; ich erhalte Name, E-Mail und Zahlungsstatus, um die Buchung abzuwickeln und meine gesetzlichen Aufbewahrungspflichten zu erfüllen (Art. 6 Abs. 1 lit. b und c DSGVO).'],
+['Externe Links','Die Buttons führen zu Google Kalender (Terminbuchung), Stripe (Zahlung), YouTube und Instagram. Erst wenn du darauf tippst, verlässt du diese Seite, und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.'],
+['Deine Rechte','Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Schreib dafür einfach an die E-Mail oben.']]
+};
+const $=id=>document.getElementById(id);
+function set(l){
+document.documentElement.lang=l;
+for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[l][e.dataset.t];
+$('links').innerHTML=links.filter(x=>x[l].h!=='#').map(x=>`<a href="${x[l].h}" class="${x.m?'main':''}" rel="noopener">${ic[x.i]}<span>${x[l].t}<small>${x[l].s}</small></span></a>`).join('');
+$('ptext').innerHTML=P[l].map(([h,t])=>`<p><b>${h}</b><br>${t}</p>`).join('');
+$('l-en').setAttribute('aria-pressed',l==='en');$('l-de').setAttribute('aria-pressed',l==='de');
+try{localStorage.setItem('lang',l)}catch(_){}
 }
-if(location.hash==='#impressum'||location.hash==='#datenschutz')document.getElementById(location.hash.slice(1)).showModal();
+let start='en';
+try{start=localStorage.getItem('lang')||((navigator.language||'').toLowerCase().startsWith('de')?'de':'en')}catch(_){start=(navigator.language||'').toLowerCase().startsWith('de')?'de':'en'}
+const q=new URLSearchParams(location.search).get('lang');if(q==='de'||q==='en')start=q;
+set(start);
+$('l-en').addEventListener('click',()=>set('en'));$('l-de').addEventListener('click',()=>set('de'));
+$('yr').textContent=new Date().getFullYear();
+for(const [o,c,d] of [['oi','ci','impressum'],['od','cd','datenschutz']]){
+$(o).addEventListener('click',e=>{e.preventDefault();$(d).showModal()});
+$(c).addEventListener('click',()=>$(d).close());
+}
+if(location.hash==='#impressum'||location.hash==='#datenschutz')$(location.hash.slice(1)).showModal();
 }
 </script>
 </body>

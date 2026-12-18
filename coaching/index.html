@@ -31,18 +31,31 @@ footer a{color:inherit}
 <body>
 <header>
 <img class="lion" src="../assets/10-loewe-rund-weiss.png" alt="MorningShow2Grow lion">
-<h1>Thank you!</h1>
-<p>Your payment went through. Now pick the time for your 1:1 coaching. Plan up to 120 minutes.</p>
+<h1 data-t="h">Thank you!</h1>
+<p data-t="p">Your payment went through. Now pick the time for your 1:1 coaching. Plan up to 120 minutes.</p>
 </header>
 <main>
-<!-- BOOKING_LINK: Leos Google-Terminplan nur für bezahlte Coachings -->
-<a class="book" id="book" href="#">Choose your time</a>
+<a class="book" id="book" href="#" data-t="b">Choose your time</a>
 <ol>
-<li>Pick a slot that works for you.</li>
-<li>You get a calendar invite with the video link by email.</li>
-<li>Questions? Write to leoslife.coaching@gmail.com</li>
+<li data-t="s1">Pick a slot that works for you.</li>
+<li data-t="s2">You get a calendar invite with the video link by email.</li>
+<li data-t="s3">Questions? Write to leoslife.coaching@gmail.com</li>
 </ol>
-<footer><a href="../">Back to MorningShow2Grow</a> · <a href="../#impressum">Impressum</a></footer>
+<footer><a href="../" data-t="back">Back to MorningShow2Grow</a> · <a href="../#impressum" data-t="imp">Legal notice</a></footer>
 </main>
+<script>
+{
+// BOOKING: Google-Terminplan nur für bezahlte Coachings, je Sprache
+const B={en:'#',de:'#'};
+const T={en:{h:'Thank you!',p:'Your payment went through. Now pick the time for your 1:1 coaching. Plan up to 120 minutes.',b:'Choose your time',s1:'Pick a slot that works for you.',s2:'You get a calendar invite with the video link by email.',s3:'Questions? Write to leoslife.coaching@gmail.com',back:'Back to MorningShow2Grow',imp:'Legal notice'},
+de:{h:'Danke!',p:'Deine Zahlung ist angekommen. Such dir jetzt den Termin für dein 1:1-Coaching aus. Plane bis zu 120 Minuten ein.',b:'Termin auswählen',s1:'Wähl einen Termin, der für dich passt.',s2:'Du bekommst eine Kalendereinladung mit dem Videolink per E-Mail.',s3:'Fragen? Schreib an leoslife.coaching@gmail.com',back:'Zurück zu MorningShow2Grow',imp:'Impressum'}};
+let l='en';try{l=localStorage.getItem('lang')||l}catch(_){}
+if(l==='en'&&(navigator.language||'').toLowerCase().startsWith('de'))try{if(!localStorage.getItem('lang'))l='de'}catch(_){l='de'}
+const q=new URLSearchParams(location.search).get('lang');if(q==='de'||q==='en')l=q;
+document.documentElement.lang=l;
+for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[l][e.dataset.t];
+document.getElementById('book').href=B[l];
+}
+</script>
 </body>
 </html>
