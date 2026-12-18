@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaching booked</title>
+<meta name="claude:search" content="Danke-Seite nach der Zahlung eines 1:1-Coachings bei MorningShow2Grow. Der Kunde wählt hier mit einem großen Button seinen Termin im Google-Kalender-Terminplan. Grün-weißes Markendesign mit Löwen-Logo.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/09-loewe-rund-gruen.png">
+<style>
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(../fonts/anton-latin.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin.woff2) format("woff2")}
+:root{color-scheme:light dark;--g:#0B7B45;--bg:light-dark(#fff,#06140d);--ink:light-dark(#0C1610,#eef5f0);--mut:light-dark(#4b5a51,#a9bcb0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+header{background:var(--g);color:#fff;padding:40px max(5vw,16px) 48px;display:grid;justify-items:center;gap:18px;text-align:center}
+header .lion{width:min(32vw,120px);border-radius:50%}
+h1{font:400 clamp(32px,8vw,48px)/1.05 Anton,Impact,sans-serif;margin:0}
+header p{margin:0;max-width:34ch;opacity:.92}
+main{max-width:520px;margin:0 auto;padding:32px max(16px,5vw) 48px;display:grid;gap:18px;text-align:center}
+a.book{display:flex;align-items:center;justify-content:center;min-height:74px;border-radius:37px;background:var(--ink);color:var(--bg);text-decoration:none;font:600 18px Inter,sans-serif}
+a.book:focus-visible{outline:3px solid #f6c38b;outline-offset:3px}
+ol{text-align:left;margin:0;padding-left:1.3em;display:grid;gap:6px;color:var(--mut)}
+footer{font-size:14px;color:var(--mut)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+<img class="lion" src="../assets/10-loewe-rund-weiss.png" alt="MorningShow2Grow lion">
+<h1>Thank you!</h1>
+<p>Your payment went through. Now pick the time for your 1:1 coaching.</p>
+</header>
+<main>
+<!-- BOOKING_LINK: Leos Google-Terminplan nur für bezahlte Coachings -->
+<a class="book" id="book" href="#">Choose your time</a>
+<ol>
+<li>Pick a slot that works for you.</li>
+<li>You get a calendar invite with the video link by email.</li>
+<li>Questions? Write to leoslife.coaching@gmail.com</li>
+</ol>
+<footer><a href="../">Back to MorningShow2Grow</a> · <a href="../#impressum">Impressum</a></footer>
+</main>
+</body>
+</html>
