@@ -6,9 +6,9 @@
 <title>MorningShow2Grow Links</title>
 <meta name="claude:search" content="Eine mobile Link-in-Bio-Seite im grün-weißen MorningShow2Grow-Design mit Löwen-Logo, Wortmarke und dem Zusatz Independent Media. Besucher buchen einen Call, holen ein kostenloses Produkt oder springen zu YouTube, Instagram und einer Unterstützen-Seite. Große runde Buttons, ähnlich wie Linktree.">
 <link rel="icon" href="assets/09-loewe-rund-gruen.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(fonts/anton-latin.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}
 :root{color-scheme:light dark;--g:#0B7B45;--g2:#38926A;--bg:light-dark(#fff,#06140d);--ink:light-dark(#0C1610,#eef5f0);--mut:light-dark(#4b5a51,#a9bcb0);--card:light-dark(#fff,#0f2a1c);--line:light-dark(#d7e6dd,#1f3d2c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -54,7 +54,6 @@ dialog button{min-height:44px;padding:0 18px;border-radius:22px;border:0;backgro
 </header>
 <main>
 <nav id="links"></nav>
-<p class="note">Entwurf: Free Product, Produkte, Unterstützen und Impressum folgen noch.</p>
 <footer>
 <a href="#impressum" id="oi">Impressum</a><a href="#datenschutz" id="od">Datenschutz</a>
 <p>© <span id="yr"></span> MorningShow2Grow</p>
@@ -63,14 +62,18 @@ dialog button{min-height:44px;padding:0 18px;border-radius:22px;border:0;backgro
 
 <dialog id="impressum">
 <h2>Impressum</h2>
-<p>Angaben gemäß § 5 DDG</p>
-<p>Name: <span class="blank">noch offen</span><br>Anschrift: <span class="blank">noch offen</span><br>E-Mail: <span class="blank">noch offen</span></p>
-<p>Umsatzsteuer: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+<p><b>Angaben gemäß § 5 DDG</b><br>Leon Fischer<br>Herrenstraße 30a<br>21698 Harsefeld<br>Deutschland</p>
+<p><b>Kontakt</b><br>E-Mail: <a href="mailto:leoslife.coaching@gmail.com">leoslife.coaching@gmail.com</a></p>
+<p><b>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</b><br>Leon Fischer, Anschrift wie oben</p>
 <button id="ci">Schließen</button>
 </dialog>
 <dialog id="datenschutz">
 <h2>Datenschutz</h2>
-<p>Die Datenschutzerklärung wird aus einem geprüften Generator eingesetzt, sobald die verwendeten Dienste (Hosting, Buchung, Zahlung, Newsletter) feststehen.</p>
+<p><b>Verantwortlicher</b><br>Leon Fischer, Herrenstraße 30a, 21698 Harsefeld, leoslife.coaching@gmail.com</p>
+<p><b>Hosting</b><br>Diese Seite wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der Datenschutzerklärung von GitHub.</p>
+<p><b>Keine Cookies, kein Tracking</b><br>Diese Seite setzt keine Cookies, nutzt keine Analyse-Tools und lädt Schriften von diesem Server, nicht von Google.</p>
+<p><b>Externe Links</b><br>Die Buttons führen zu Google Kalender (Terminbuchung), YouTube und Instagram. Erst wenn du darauf tippst, verlässt du diese Seite, und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
+<p><b>Deine Rechte</b><br>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Schreib dafür einfach an die E-Mail oben.</p>
 <button id="cd">Schließen</button>
 </dialog>
 
@@ -93,7 +96,8 @@ const links=[
 {t:'Instagram',s:'@leo.fischer98',h:'https://www.instagram.com/leo.fischer98/',i:'ig'},
 {t:'Medienseite unterstützen',s:'Freiwilliger Betrag',h:'#',i:'heart'}
 ];
-document.getElementById('links').innerHTML=links.map(l=>`<a href="${l.h}" class="${l.m?'main':''}" rel="noopener">${ic[l.i]}<span>${l.t}<small>${l.s}</small></span></a>`).join('');
+// Buttons ohne Ziel (h:'#') bleiben ausgeblendet, bis der Link da ist
+document.getElementById('links').innerHTML=links.filter(l=>l.h!=='#').map(l=>`<a href="${l.h}" class="${l.m?'main':''}" rel="noopener">${ic[l.i]}<span>${l.t}<small>${l.s}</small></span></a>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 for(const [o,c,d] of [['oi','ci','impressum'],['od','cd','datenschutz']]){
 document.getElementById(o).addEventListener('click',e=>{e.preventDefault();document.getElementById(d).showModal()});
