@@ -54,7 +54,9 @@ if(l==='en'&&(navigator.language||'').toLowerCase().startsWith('de'))try{if(!loc
 const q=new URLSearchParams(location.search).get('lang');if(q==='de'||q==='en')l=q;
 document.documentElement.lang=l;
 for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[l][e.dataset.t];
-document.getElementById('book').href=B[l];
+const bk=document.getElementById('book');
+if(B[l]==='#'){bk.removeAttribute('href');bk.textContent=l==='de'?'Leo meldet sich bei dir':'Leo will get in touch';document.querySelector('[data-t=s1]').textContent=l==='de'?'Leo schreibt dir innerhalb von 24 Stunden mit Terminvorschlägen.':'Leo writes to you within 24 hours with time options.'}
+else bk.href=B[l];
 }
 </script>
 </body>
