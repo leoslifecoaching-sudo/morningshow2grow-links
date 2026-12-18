@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MorningShow2Grow Links</title>
-<meta name="claude:search" content="Eine mobile Link-in-Bio-Seite im grün-weißen MorningShow2Grow-Design mit Löwen-Logo und Wortmarke. Besucher buchen einen Call, holen ein kostenloses Produkt oder springen zu YouTube, Instagram und einer Unterstützen-Seite. Große runde Buttons, ähnlich wie Linktree.">
+<meta name="claude:search" content="Eine mobile Link-in-Bio-Seite im grün-weißen MorningShow2Grow-Design mit Löwen-Logo, Wortmarke und dem Zusatz Independent Media. Besucher buchen einen Call, holen ein kostenloses Produkt oder springen zu YouTube, Instagram und einer Unterstützen-Seite. Große runde Buttons, ähnlich wie Linktree.">
 <link rel="icon" href="assets/09-loewe-rund-gruen.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -19,6 +19,12 @@ header{background:var(--g);color:#fff;padding:40px max(5vw,16px) 64px;display:gr
 header .lion{width:min(40vw,150px);border-radius:50%}
 header .wm{width:min(84vw,440px)}
 header p{margin:0;max-width:32ch;opacity:.92}
+header .tag{font:400 clamp(22px,5vw,28px)/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;opacity:1}
+.wwm{display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-decoration:none;font:600 17px Inter,sans-serif;min-height:44px;padding:4px 12px;border-radius:22px}
+.wwm svg{width:26px;height:26px}
+.wwm:focus-visible{outline:3px solid #f6c38b;outline-offset:3px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 main{max-width:520px;margin:-36px auto 0;padding:0 max(16px,5vw) 40px;position:relative}
 nav{display:grid;gap:12px}
 nav a{display:flex;align-items:center;gap:14px;min-height:66px;padding:12px 20px;border-radius:33px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font:600 17px Inter,sans-serif;box-shadow:0 2px 10px #0c16100f;transition:transform .15s}
@@ -43,7 +49,8 @@ dialog button{min-height:44px;padding:0 18px;border-radius:22px;border:0;backgro
 <header>
 <img class="lion" src="assets/10-loewe-rund-weiss.png" alt="MorningShow2Grow Löwe">
 <img class="wm" src="assets/01-wortmarke-weiss.png" alt="MORNINGSHOW2GROW">
-<p>Leos Life Coaching und Morgenshow. Jeden Tag ein Stück wachsen.</p>
+<p class="tag">Independent Media</p>
+<a class="wwm" href="#links">Work with me<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
 </header>
 <main>
 <nav id="links"></nav>
