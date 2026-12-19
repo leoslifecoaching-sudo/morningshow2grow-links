@@ -86,6 +86,7 @@ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 // Stripe-Bezahllinks (Coaching, Support, später Liberation) hier je Sprache eintragen.
 const links=[
 {i:'cal',m:1,en:{t:'Let\'s Connect',s:'Book a free call',h:'https://calendar.app.google/s8hYeqMk1ioLq91x6'},de:{t:'Let\'s Connect',s:'Kostenlosen Call buchen',h:'https://calendar.app.google/s8hYeqMk1ioLq91x6'}},
+{i:'gift',dl:1,en:{t:'Free: Module 1 The Base',s:'Start with the foundation · PDF download',h:'free/Liberation-Module-01-the-base.pdf'},de:{t:'Gratis: Modul 1 The Base',s:'Starte mit dem Fundament · PDF zum Download',h:'free/Liberation-Modul-01-the-base.pdf'}},
 {i:'bag',en:{t:'1:1 Coaching',s:'€179 · up to 120 min · pay, then pick your slot',h:'https://book.stripe.com/5kQ4gy30E4C24DnfZO2ZO05'},de:{t:'1:1 Coaching',s:'179 € · bis zu 120 Min · erst zahlen, dann Termin wählen',h:'https://book.stripe.com/8x2cN444IgkK4Dn9Bq2ZO04'}},
 {i:'gift',en:{t:'Liberation',s:'8 fact-checked workbooks · €69',h:'https://buy.stripe.com/00w8wO9p29Wm0n78xm2ZO01'},de:{t:'Liberation',s:'8 faktengeprüfte Workbooks · 69 €',h:'https://buy.stripe.com/aFaeVcbxafgG2vf28Y2ZO00'}},
 {i:'gift',en:{t:'Liberation + Kickoff Call',s:'All 8 workbooks + 1:1 call with Leo · €299',h:'https://buy.stripe.com/bJe3cuat66Kac5P4h62ZO03'},de:{t:'Liberation + Kickoff-Call',s:'Alle 8 Workbooks + 1:1-Call mit Leo · 299 €',h:'https://buy.stripe.com/6oUaEWeJm2tU5HrcNC2ZO02'}},
@@ -116,7 +117,7 @@ const $=id=>document.getElementById(id);
 function set(l){
 document.documentElement.lang=l;
 for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[l][e.dataset.t];
-$('links').innerHTML=links.filter(x=>x[l].h!=='#').map(x=>`<a href="${x[l].h}" class="${x.m?'main':''}" rel="noopener">${ic[x.i]}<span>${x[l].t}<small>${x[l].s}</small></span></a>`).join('');
+$('links').innerHTML=links.filter(x=>x[l].h!=='#').map(x=>`<a href="${x[l].h}" class="${x.m?'main':''}" rel="noopener"${x.dl?' download':''}>${ic[x.i]}<span>${x[l].t}<small>${x[l].s}</small></span></a>`).join('');
 $('ptext').innerHTML=P[l].map(([h,t])=>`<p><b>${h}</b><br>${t}</p>`).join('');
 $('l-en').setAttribute('aria-pressed',l==='en');$('l-de').setAttribute('aria-pressed',l==='de');
 try{localStorage.setItem('lang',l)}catch(_){}
