@@ -1,0 +1,28 @@
+{
+ "name": "Hit-Jahrgang",
+ "short_name": "Hit-Jahrgang",
+ "lang": "de",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#0B7B45",
+ "theme_color": "#0B7B45",
+ "icons": [
+  {
+   "src": "app-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "app-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
