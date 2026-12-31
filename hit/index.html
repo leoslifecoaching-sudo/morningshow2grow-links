@@ -143,7 +143,7 @@ const hit=(g,w)=>{g=nm(g);const one=x=>{x=nm(x);return x.length>0&&(lev(g,x)<=Ma
  /* Musik */
  const au=new Audio();au.preload='auto';let yt=null,ytReady=false,playing=false,tries=0;
  const setPlay=x=>{playing=x;const b=$('pl');if(b)b.textContent=x?'Musik anhalten':'Lied abspielen';document.querySelector('.disc')?.classList.toggle('spin',x)};
- au.onplaying=()=>{if(!au.src.startsWith('data:'))setPlay(true)};au.onpause=au.onended=()=>{if(!au.src.startsWith('data:'))setPlay(false)};au.onerror=()=>{if(au.src&&!au.src.startsWith('data:')&&S.cur&&!S.cur.x){S.cur.x=1;S.cur.v?fallback():dead()}};
+ au.onplaying=()=>{if(!au.src.startsWith('data:'))setPlay(true)};au.onpause=au.onended=()=>{if(!au.src.startsWith('data:'))setPlay(false)};au.onerror=()=>{if(au.src&&!au.src.startsWith('data:')&&S.cur&&!S.cur.x){const s=S.cur;if(!s.r){s.r=1;delete s.p;setTimeout(()=>{if(S.cur===s)play()},1200)}else{s.x=1;s.v?fallback():dead()}}};
  const meta=()=>{try{navigator.mediaSession.metadata=new MediaMetadata({title:'Welches Lied ist das?',artist:'Hit-Jahrgang'})}catch(e){}};
  const stop=()=>{au.pause();try{yt?.pauseVideo?.()}catch(e){}setPlay(false)};
  const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
