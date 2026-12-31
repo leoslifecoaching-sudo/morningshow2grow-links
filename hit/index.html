@@ -82,13 +82,20 @@ const form=(n,g,q)=>`<h3>${esc(n)}, was ist dein Tipp?</h3><label for="g0">Jahr<
 const POINTS=`<h3>Hit-Jahrgang, das Partyspiel von Leo</h3><p>Du hörst ein Lied und rätst, aus welchem Jahr es ist. Mehr musst du nicht können.</p>
 <h3>So geht eine Runde</h3><ol><li>Ein Lied läuft, etwa 30 Sekunden. Wie es heißt, bleibt geheim.</li><li>Du trägst auf deinem Handy ein, was du denkst: Jahr, wer singt, wie das Lied heißt und aus welchem Land die Person oder Band kommt.</li><li>Du weißt etwas nicht? Lass es leer oder rate. Falsch raten kostet nichts.</li><li>Drück auf „Tipp abgeben“.</li><li>Haben alle getippt, siehst du sofort die Lösung und deine Punkte.</li><li>Drück auf „Bereit“. Dann kommt das nächste Lied.</li></ol><p>Wer am Ende die meisten Punkte hat, gewinnt.</p>
 <h3>Dafür gibt es Punkte</h3><ul><li><b>Jahr genau richtig: 5 Punkte.</b> 1 Jahr daneben sind 4, 2 Jahre daneben 3, 3 Jahre daneben 2, 4 Jahre daneben 1.</li><li><b>Wer singt: 2 Punkte.</b></li><li><b>Wie das Lied heißt: 2 Punkte.</b></li><li><b>Aus welchem Land: 2 Punkte.</b></li><li><b>Schnellbonus: 2 Punkte.</b> Für die Person, die als Erstes tippt. Aber nur, wenn das Jahr höchstens 2 daneben liegt.</li></ul><p>Beispiel: Das Lied ist von 1999. Du tippst 1998, das sind 4 Punkte. Du weißt auch, wer singt, das sind 2 dazu. Macht 6 Punkte.</p>
-<h3>Gut zu wissen</h3><ul><li>Schreibfehler sind nicht schlimm. Groß oder klein ist egal.</li><li>Keine Ahnung? Drück auf „Hinweis bitte“. Wollen das alle, seht ihr, was im selben Jahr passiert ist. Nach einer Minute kommt der Hinweis meist von selbst. Er kostet nichts.</li><li>Fehlt nur noch dein Tipp, hast du 20 Sekunden. Danach zählt, was du eingetragen hast.</li><li>Seite aus Versehen zu? Öffne sie wieder und drück auf „Zurück ins Spiel“. Deine Punkte sind noch da.</li><li>Es zählt das Jahr, in dem das Lied zum ersten Mal herauskam.</li></ul>`;
+<h3>Gut zu wissen</h3><ul><li>Schreibfehler sind nicht schlimm. Groß oder klein ist egal.</li><li>Keine Ahnung? Drück auf „Hinweis bitte“. Wollen das alle, seht ihr, was im selben Jahr passiert ist. Nach einer Minute kommt der Hinweis meist von selbst. Er kostet nichts.</li><li>Fehlt nur noch dein Tipp, hast du 20 Sekunden. Danach zählt, was du eingetragen hast.</li><li>Handy kurz gesperrt? Kein Problem, du bist nach dem Entsperren gleich wieder dabei.</li><li>Seite aus Versehen zu? Öffne sie wieder und drück auf „Zurück ins Spiel“. Deine Punkte sind noch da.</li><li>Es zählt das Jahr, in dem das Lied zum ersten Mal herauskam.</li></ul>`;
 const rules=`<details><summary>Regeln und Punkte</summary>${POINTS}</details>`;
 const cntText=(n,s,me)=>me?`Du bist dran! Noch ${s} Sekunden`:`Nur noch ${esc(n)} fehlt: ${s} Sekunden`;
 const hintBox=h=>h?`<div class="msg" role="status">Hinweis: Im selben Jahr ${esc(h)}</div>`:'';
 const ctBox='<div id="ct" class="cnt" role="timer" hidden></div>';
 const badYear=y=>y&&!/^(19|20)\d\d$/.test(y);
-const wake=()=>{navigator.wakeLock?.request('screen').catch(()=>{})};
+/* Bildschirm anlassen: wird nach jeder Unterbrechung und bei jedem Antippen neu angefordert */
+let lock=null,want=false,asking=false,awake='';
+const wakeShow=()=>{const e=$('wk');if(e){e.hidden=!awake;e.textContent=awake}};
+const wake=()=>{want=true;if(lock||asking||document.hidden)return;if(!navigator.wakeLock){awake='Dein Handy lässt den Bildschirm nicht von selbst an. Stell in den Einstellungen die automatische Sperre auf „Nie“.';return wakeShow()}
+ asking=true;navigator.wakeLock.request('screen').then(l=>{lock=l;awake='Der Bildschirm bleibt von selbst an, solange diese Seite offen ist.';l.addEventListener('release',()=>{lock=null})},()=>{awake='Der Bildschirm könnte ausgehen. Schalte den Stromsparmodus aus oder stell die automatische Sperre auf „Nie“.'}).then(()=>{asking=false;wakeShow()})};
+const rewake=()=>{if(want)wake()};document.addEventListener('visibilitychange',rewake);document.addEventListener('click',rewake,true);setInterval(rewake,10000);
+/* fn(ms) läuft, wenn die Seite nach einer Sperre, Pause oder Funkloch wieder da ist */
+const back=fn=>{let t=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)t=Date.now();else{const d=t?Date.now()-t:0;t=0;fn(d)}});addEventListener('pageshow',e=>{if(e.persisted)fn(99999)});addEventListener('online',()=>fn(99999))};
 const OPT=window.PEER_OPT||{},PRE='hitjg-mstg-';
 const code=location.hash.slice(1).toUpperCase();
 /* Nur ein Tab je Rolle ist aktiv, der neueste gewinnt */
@@ -122,12 +129,13 @@ $('menu').hidden=false;$('menu').textContent='Start';$('menu').dataset.a='home';
  const keep=()=>store.set('hj.guest',G);keep();
  const say=m=>{if(conn?.open){conn.send(m);return true}return false};
  const again=()=>{clearTimeout(timer);timer=setTimeout(link,2000)};
+ const relink=()=>{const c=conn,o=peer;conn=peer=null;try{c?.close()}catch(e){}try{o?.destroy()}catch(e){}link()};
  function link(){clearTimeout(timer);if(gone||conn?.open)return;try{peer?.destroy()}catch(e){}
   const p=peer=new Peer(undefined,OPT);
   const fail=t=>{if(p!==peer)return;state=t;show();again()};
   p.on('open',()=>{const c=conn=p.connect(PRE+code,{reliable:true});const to=setTimeout(()=>{if(!c.open)fail('Das Dashboard antwortet noch nicht. Ich versuche es weiter.')},9000);
    c.on('open',()=>{clearTimeout(to);state='';seenAt=Date.now();if(G.in===code)say({k:'join',id:G.id,n:G.n});show()});
-   c.on('data',d=>{seenAt=Date.now();if(d?.k==='same'){ask=String(d.n);show()}else if(d?.k==='st'){v=d;ask='';if(d.cd==null){end=0;auto=false}else{if(!end&&d.last)try{navigator.vibrate?.(250)}catch(e){}end=Date.now()+d.cd}if(d.rid!==rid){rid=d.rid;edit=false;tip=d.tip||{y:'',a:'',t:''}}show()}else if(d?.k==='out'){G.in='';keep();v=null;show()}});
+   c.on('data',d=>{seenAt=Date.now();if(d?.k==='same'){ask=String(d.n);show()}else if(d?.k==='st'){v=d;ask='';if(d.cd==null){end=0;auto=false}else{if(!end&&d.last)try{navigator.vibrate?.(250)}catch(e){}end=Date.now()+d.cd}if(d.rid!==rid){rid=d.rid;edit=false;tip=d.tip||(G.d?.rid===rid?G.d.tip:{y:'',a:'',t:''})}show()}else if(d?.k==='out'){G.in='';keep();v=null;show()}});
    c.on('close',()=>fail('Verbindung verloren. Ich verbinde neu.'));c.on('error',()=>fail('Verbindung verloren. Ich verbinde neu.'))});
   p.on('error',e=>fail(e.type==='peer-unavailable'?'Das Dashboard ist gerade nicht offen. Ich versuche es weiter.':'Keine Verbindung. Ich versuche es weiter.'));
  }
@@ -147,10 +155,11 @@ $('menu').hidden=false;$('menu').textContent='Start';$('menu').dataset.a='home';
  const join=()=>{const n=$('nm').value.trim();if(!n)return;G.n=n;G.in=code;keep();wake();say({k:'join',id:G.id,n});last='';show()};
  document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='join')join();if(a==='home')location.hash='';if(a==='same'||a==='new')say({k:'join',id:G.id,n:G.n,as:a});if(a==='edit'){edit=true;tip={...v.tip};say({k:'untip',rid});show()}if(a==='help'||a==='rdy')say({k:a,rid});
   if(a==='tip'){const y=tip.y.trim();if(badYear(y)){$('gm').textContent='Bitte das Jahr vierstellig eintragen, zum Beispiel 1987.';return}if(!say({k:'tip',rid,y,a:tip.a,t:tip.t,c:tip.c||''})){$('gm').textContent='Gerade keine Verbindung. Gleich noch einmal probieren.';return}edit=false;document.activeElement?.blur()}});
- document.addEventListener('input',e=>{const g=e.target.dataset.g;if(g)tip[g]=e.target.value;if(e.target.id==='nm')G.n=e.target.value});
+ document.addEventListener('input',e=>{const g=e.target.dataset.g;if(g){tip[g]=e.target.value;G.d={rid,tip};keep()}if(e.target.id==='nm')G.n=e.target.value});
  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')join()});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!gone){if(G.in===code)wake();if(!conn?.open)link();else say({k:'hi',id:G.id})}});
- setInterval(()=>{if(conn?.open){say({k:'hi',id:G.id});if(Date.now()-seenAt>14000){conn.close();state='Verbindung verloren. Ich verbinde neu.';show();again()}}},5000);
+ if(G.in===code)wake();
+ back(()=>{if(gone)return;if(!conn?.open)return relink();const c=conn,t=seenAt=Date.now()-1;say({k:'hi',id:G.id});setTimeout(()=>{if(!gone&&conn===c&&seenAt===t)relink()},2500)});
+ setInterval(()=>{if(conn?.open){say({k:'hi',id:G.id});if(Date.now()-seenAt>14000){state='Verbindung verloren. Ich verbinde neu.';show();relink()}}},5000);
  show();link();
 }
 
@@ -252,7 +261,7 @@ ${S.mix?`<div class="msg">Wunsch-Mix: ${esc(S.mix.name)}, ${left().length} Liede
  const songlog=()=>S.log.length?`<h3>Lied für Lied</h3>${S.log.map(l=>`<div class="row" style="margin-bottom:6px"><div class="d">${l.y}</div><span>${esc(l.t)}<small>${esc(l.a)}</small><small>${l.p.map(([n,s])=>esc(n)+' +'+s).join(', ')}</small></span></div>`).join('')}`:'';
  const local=()=>`<div class="say" style="margin-top:10px"><input id="add" data-s="add" maxlength="18" value="${esc(S.add)}" placeholder="Name ohne eigenes Handy" aria-label="Name ohne eigenes Handy"><button class="btn" data-a="addp">Dazu</button></div>`;
  const V={
- setup:()=>`<section class="hero"><div class="w">${qr()}<h2>Scannen und mitraten</h2><p>Kamera auf den Code halten, Namen eingeben, fertig.</p><p id="net" role="status" ${net?'':'hidden'}>${esc(net)}</p><div id="live">${folk()}</div></div></section><div class="w">
+ setup:()=>`<section class="hero"><div class="w">${qr()}<h2>Scannen und mitraten</h2><p>Kamera auf den Code halten, Namen eingeben, fertig.</p><p id="net" role="status" ${net?'':'hidden'}>${esc(net)}</p><div id="live">${folk()}</div></div></section><div class="w"><p id="wk" class="small" role="status" style="margin-top:12px" ${awake?'':'hidden'}>${awake}</p>
 <button class="btn gh" data-a="share">Link zum Mitspielen verschicken</button>
 <details ${S.add?'open':''}><summary>Jemand hat kein Handy dabei</summary>${local()}</details>
 <h3>Wie viele Lieder?</h3>${seg('rounds',[[5,'5'],[10,'10'],[15,'15'],[20,'20'],[30,'30']])}<h3>Wann kommt das nächste Lied?</h3>${goSeg()}<h3>Countdown für die letzte Person</h3>${seg('cd',[[20,'20 Sekunden'],[0,'Aus']])}${music()}
@@ -272,7 +281,7 @@ ${running()?`<h3>Spiel</h3><button class="btn pri" data-a="tab" data-v="spiel">W
  ranking:()=>{const r=ranks();return `<div class="w"><h3>Gesamtranking</h3>${r.length?`<p class="small">Alle Spiele auf diesem Gerät zusammengezählt. Gleicher Name zählt als gleiche Person.</p><table><thead><tr><th>Name</th><th>Punkte</th><th>Siege</th><th>Spiele</th></tr></thead><tbody>${r.map((x,i)=>`<tr><td>${i+1}. ${esc(x.n)}</td><td class="d" style="font-size:22px">${x.s}</td><td>${x.w}</td><td>${x.g}</td></tr>`).join('')}</tbody></table><h3>Gespielte Spiele</h3>${S.games.slice().reverse().map(g=>`<div class="row" style="margin-bottom:6px"><span>${new Date(g.at).toLocaleString('de-DE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}<small>${g.p.slice().sort((a,b)=>b.s-a.s).map(x=>esc(x.n)+' '+x.s).join(', ')}</small></span><button class="sq" style="${S.ask===g.id?'width:auto;padding:0 12px;color:var(--red)':''}" data-a="gdel" data-v="${g.id}" aria-label="Spiel löschen">${S.ask===g.id?'Löschen?':'✕'}</button></div>`).join('')}`:'<div class="msg">Nach dem ersten beendeten Spiel steht hier das Ranking.</div>'}</div>`},
  musik:()=>`<div class="w">${running()?'<p class="small" style="margin-top:16px">Änderungen gelten ab dem nächsten Lied.</p>':''}${music()}<h3>Eigene Musik, zum Beispiel aus Shazam</h3><p class="small">Bei Shazam auf shazam.com/myshazam die Liste als CSV herunterladen und hier auswählen. Oder Lieder einfügen, eins pro Zeile: Interpret - Titel. Jahr und Hörprobe werden automatisch gesucht.</p><label for="file">CSV-Datei</label><input id="file" type="file" accept=".csv,.txt,text/csv,text/plain"><label for="imp">Oder Liste einfügen</label><textarea id="imp"></textarea><button class="btn pri" data-a="imp" ${imp?'disabled':''}>Lieder suchen</button><p id="im" class="small" role="status" style="margin-top:8px">${esc(imp)}</p>
 <p>${every().length} Lieder insgesamt, davon ${S.own.length} eigene. ${S.seen.length} schon gespielt.</p>${S.own.length?'<button class="btn gh" data-a="ownx">Eigene Lieder entfernen</button>':''}<button class="btn gh" data-a="unsee">Gespielte Lieder wieder freigeben</button></div>`,
- regeln:()=>`<div class="w">${POINTS}<h3>Nur für den Host</h3><p>Host ist, wer dieses Handy hat. Es spielt die Musik.</p><ol><li>Verbinde das Handy per Bluetooth mit der Box.</li><li>Lass alle den QR-Code scannen und ihren Namen eingeben.</li><li>Such Musik aus und tipp auf „Spiel starten“.</li><li>Nach jedem Lied tippst du auf „Nächstes Lied starten“. Oder du stellst ein, dass es weitergeht, wenn alle bereit sind.</li></ol><ul><li>Lass diese Seite offen und den Bildschirm an.</li><li>QR-Code, Neustart und Beenden findest du oben im Menü.</li><li>Hat das Spiel etwas falsch gewertet? Tipp in der Auflösung auf Interpret, Titel oder Land. Auch das Jahr kannst du dort ändern.</li><li>Jedes Lied kommt nur einmal, auch über mehrere Spiele hinweg.</li></ul></div>`};
+ regeln:()=>`<div class="w">${POINTS}<h3>Nur für den Host</h3><p>Host ist, wer dieses Handy hat. Es spielt die Musik.</p><ol><li>Verbinde das Handy per Bluetooth mit der Box.</li><li>Lass alle den QR-Code scannen und ihren Namen eingeben.</li><li>Such Musik aus und tipp auf „Spiel starten“.</li><li>Nach jedem Lied tippst du auf „Nächstes Lied starten“. Oder du stellst ein, dass es weitergeht, wenn alle bereit sind.</li></ol><ul><li>Lass diese Seite offen. Der Bildschirm bleibt dann von selbst an. Steht unter dem QR-Code etwas anderes, stell am Handy die automatische Sperre auf „Nie“.</li><li>QR-Code, Neustart und Beenden findest du oben im Menü.</li><li>Hat das Spiel etwas falsch gewertet? Tipp in der Auflösung auf Interpret, Titel oder Land. Auch das Jahr kannst du dort ändern.</li><li>Jedes Lied kommt nur einmal, auch über mehrere Spiele hinweg.</li></ul></div>`};
  function draw(top,quiet){if(gone)return;$('app').innerHTML=T[S.tab]();$('undo').hidden=S.tab!=='spiel'||!S.hist.length||S.ph==='setup';$('menu').hidden=false;$('menu').textContent=S.tab==='menu'?'Schließen':'Menü';$('nav').innerHTML=[['spiel','Spiel'],['punkte','Punkte'],['musik','Musik'],['ranking','Ranking'],['regeln','Regeln']].map(([k,t])=>`<button data-a="tab" data-v="${k}" aria-current="${S.tab===k}">${t}</button>`).join('');save();if(!quiet)cast();if(top)scrollTo(0,0)}
  const GK=['ph','P','cur','G','R','rid','log','msg','seen','need','hint'];const snap=()=>{const o={};for(const k of GK)o[k]=S[k];S.hist.push(JSON.stringify(o));if(S.hist.length>8)S.hist.shift()};
  const book=()=>{const s=S.cur,p=S.P.map(x=>[x.n,gp(tipOf(x))]);S.P=S.P.map(x=>({...x,pts:x.pts+gp(tipOf(x))}));S.log.unshift({t:s.t,a:s.a,y:s.y,p})};
@@ -336,7 +345,10 @@ const local_=raw=>{let s=' '+raw.toLowerCase()+' ',found=false;const no={gen:[],
  document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='wish')wish();if(e.target.id==='add'){A.addp();draw();$('add')?.focus()}});
  document.addEventListener('input',e=>{const d=e.target.dataset;if(d.s)S[d.s]=e.target.value;if(d.g)S.lt[d.g]=e.target.value;save()});
  document.addEventListener('change',async e=>{if(e.target.id==='file'&&e.target.files[0])importer(await e.target.files[0].text())});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running())wake()});
+ wake();
+ back(d=>{if(gone||d<4000)return;const n=Date.now();for(const k in away)away[k]=n;if(S.endId)S.end=Math.max(S.end,n+12000);if(playing&&au.paused)setPlay(false);
+  /* Leitung zum Vermittler erneuern, bestehende Verbindungen bleiben. Das löst "disconnected" und damit reconnect aus */
+  if(!peer||peer.destroyed)up();else if(!peer.disconnected)peer.disconnect();else try{peer.reconnect()}catch(e){up()}});
  claim('host',()=>{stop();gone=true;clearTimeout(upT);const p=peer;peer=null;try{p?.destroy()}catch(e){}});
  S.endId='';draw();up();setInterval(auto,3000);setInterval(clock,500);
  fetch('songs.json').then(r=>r.json()).then(l=>{SONGS=l.map(s=>S.fix?.[key(s)]?{...s,y:S.fix[key(s)]}:s);soft()}).catch(()=>{note='Die Liederliste konnte nicht geladen werden. Seite neu laden.';draw()});
