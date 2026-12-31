@@ -11,8 +11,8 @@
   "standalone"
  ],
  "orientation": "any",
- "background_color": "#ffffff",
- "theme_color": "#ffffff",
+ "background_color": "#e8e4da",
+ "theme_color": "#e8e4da",
  "icons": [
   {
    "src": "app-180.png",
