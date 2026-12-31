@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Hit-Jahrgang</title><link rel="icon" href="loewe-gruen.png">
+<style>@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(/fonts/anton-latin.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2")}
+:root{color-scheme:light dark;--g:#0B7B45;--gt:light-dark(#0B7B45,#5cc98f);--bg:light-dark(#f3f7f4,#0C1610);--card:light-dark(#fff,#14221a);--ink:light-dark(#0C1610,#eaf3ee);--mute:light-dark(#53645c,#9db3a8);--line:light-dark(#d3e0d8,#2b4035);--soft:light-dark(#e6f1ea,#1a2c22);--acc:#f2c230;--red:light-dark(#c62f21,#ff8578)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+h1,h2,h3,.d{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.w{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+header{background:var(--g);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 16px}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:46px;width:auto;flex:none}header h1{flex:1;font-size:clamp(28px,7vw,38px)}
+header button{background:none;border:1.5px solid #ffffff80;border-radius:12px;min-height:44px;padding:0 14px;font-weight:600}
+header button:disabled{opacity:.4}
+.hero{background:var(--g);color:#fff;padding:4px 0 26px;text-align:center}
+.disc{width:min(62vw,270px);aspect-ratio:1;border-radius:50%;margin:0 auto 18px;background:repeating-radial-gradient(circle,#141816 0 3px,#232927 3px 5px);display:grid;place-items:center;box-shadow:0 12px 0 #075a32;position:relative}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,#fff0 0 8%,#ffffff38 13%,#fff0 18% 58%,#ffffff2e 63%,#fff0 68%)}
+.disc b{width:46%;aspect-ratio:1;border-radius:50%;background:var(--acc);color:#10201a;display:grid;place-items:center;font:400 clamp(30px,9vw,42px)/1 Anton,Impact,sans-serif;position:relative}
+.disc img{width:78%;height:78%;object-fit:contain;display:block}.spin::before{animation:s 3s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin::before{animation:none}}
+.hero h2{font-size:clamp(28px,8vw,40px)}.hero p{max-width:34em;margin:6px auto 0}
+.hero .btn{background:#fff;color:#0B7B45;border-color:#fff}
+.hero .btn.gh{background:none;color:#fff;border-color:#ffffff90}
+h3{font-size:22px;margin:24px 0 10px}
+.btn{min-height:50px;border-radius:14px;border:1.5px solid var(--gt);background:none;color:var(--gt);padding:8px 16px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;width:100%;margin-top:10px}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}.btn.gh{border-color:var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.small{font-size:14px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.seg button{min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);padding:0 15px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+input{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--ink)}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+.pl{display:flex;gap:8px;margin-bottom:8px}.pl button,.sq{flex:none;width:48px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.row .d{font-size:25px;width:62px;flex:none;color:var(--gt)}.row span{flex:1;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.row small{display:block;font-weight:500;color:var(--mute);font-size:14px}
+.ax{position:relative;height:30px;margin:10px 8px 2px}.ax::before{content:"";position:absolute;inset:13px 0 auto;height:4px;border-radius:2px;background:var(--line)}
+.ax i{position:absolute;top:13px;height:4px;background:var(--acc)}.ax b,.ax u{position:absolute;translate:-50% 0}.ax u{top:3px;width:6px;height:24px;border-radius:3px;background:var(--gt)}.ax b{top:6px;width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid #8a6908}
+.say{display:flex;gap:8px;margin-bottom:8px}.say .btn{width:auto;margin:0;flex:none}
+table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mute)}td:first-child,th:first-child{text-align:left;font-weight:700;overflow-wrap:anywhere}
+.msg{border-radius:18px;padding:14px;margin:16px 0 10px;font-weight:700;background:var(--soft)}.msg.bad{color:var(--red)}
+.barr{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:10px 0}.barr i{display:block;height:100%;background:var(--g)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top b{font-size:18px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--gt)}
+li{margin-bottom:8px}ol,ul{padding-left:22px;margin:0}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;max-width:190px;border:0;background:none;min-height:62px;font-weight:700;font-size:14px;padding:0 2px;color:var(--mute);border-top:4px solid transparent}
+nav button[aria-current=true]{color:var(--gt);border-color:var(--gt)}
+
+.qr{background:#fff;border-radius:18px;padding:12px;width:min(66vw,250px);margin:0 auto 14px}.qr svg{display:block;width:100%;height:auto}
+.code{font:400 34px/1 Anton,Impact,sans-serif;letter-spacing:.08em}
+.who{display:flex;flex-wrap:wrap;gap:8px}.who span,.who button{border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:8px 14px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.who .ok{background:var(--g);border-color:var(--g);color:#fff}.who .off{border-style:dashed;color:var(--mute)}
+textarea{width:100%;min-height:90px;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--ink)}
+footer{padding:28px 0 0;font-size:14px;color:var(--mute)}footer a,.lnk{color:var(--gt)}
+#yt[hidden]{display:none}#yt{padding-top:60vh}#yt iframe,#yt #ytp{width:100%;aspect-ratio:16/9;display:block;border:0}
+.guest nav{display:none}
+</style></head><body>
+<header><div class="w"><img src="loewe-weiss.png" alt=""><h1>Hit-Jahrgang</h1><button id="undo" data-a="undo" hidden>Zurück</button></div></header>
+<main id="app"></main>
+<section id="yt" class="w" hidden><h3>Video, verrät die Lösung</h3><div id="ytp"></div></section>
+<footer><div class="w"><p>Namen und Tipps gehen vom Handy direkt an das Dashboard. Die Verbindung vermittelt der Dienst PeerJS. Hörproben kommen von Apple Music, einzelne Lieder von YouTube. <a href="/#impressum">Impressum</a> · <a href="/#datenschutz">Datenschutz</a></p></div></footer>
+<nav id="nav"></nav>
+<script src="peerjs.min.js"></script><script src="qrcode.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LION='<img src="loewe-gruen.png" alt="Löwe">';
+const hero=(b,h,t,x='',spin)=>`<section class="hero"><div class="w"><div class="disc ${spin?'spin':''}"><b>${b}</b></div><h2>${h}</h2><p>${t}</p>${x}</div></section>`;
+const board=l=>l.map(([n,s])=>`<div class="card"><div class="top"><b>${esc(n)}</b><span class="d" style="font-size:26px">${+s}</span></div><div class="barr" style="margin-bottom:0"><i style="width:${s/Math.max(1,...l.map(x=>x[1]))*100}%"></i></div></div>`).join('');
+const offT=(y,w)=>{const d=y-w,n=Math.abs(d);return !y?'Kein Jahr getippt':!d?'Genau getroffen!':n+(n===1?' Jahr':' Jahre')+(d<0?' zu früh':' zu spät')};
+const form=(n,g)=>`<h3>${esc(n)}, was ist dein Tipp?</h3><label for="g0">Jahr</label><input id="g0" data-g="y" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="zum Beispiel 1987" value="${esc(g.y)}"><label for="g1">Interpret</label><input id="g1" data-g="a" maxlength="80" autocomplete="off" autocorrect="off" value="${esc(g.a)}"><label for="g2">Titel</label><input id="g2" data-g="t" maxlength="80" autocomplete="off" autocorrect="off" value="${esc(g.t)}"><p class="small" style="margin-top:8px">Was du nicht weißt, lässt du leer. Kleine Tippfehler sind egal.</p><button class="btn pri" data-a="tip">Tipp abgeben</button><p id="gm" class="small" role="status" style="margin-top:8px"></p>`;
+const badYear=y=>y&&!/^(19|20)\d\d$/.test(y);
+const wake=()=>{navigator.wakeLock?.request('screen').catch(()=>{})};
+const OPT=window.PEER_OPT||{},PRE='hitjg-mstg-';
+const code=location.hash.slice(1).toUpperCase();
+if(/^[A-Z2-9]{5}$/.test(code))guest(code);else host();
+addEventListener('hashchange',()=>location.reload());
+
+function guest(code){
+ document.body.classList.add('guest');
+ const G=Object.assign({id:'g'+Math.random().toString(36).slice(2)+Date.now().toString(36),n:'',in:''},store.get('hj.guest'));
+ let v=null,conn=null,peer=null,edit=false,tip={y:'',a:'',t:''},rid='',timer=0,state='Verbinde …',seenAt=0;
+ const keep=()=>store.set('hj.guest',G);keep();
+ const say=m=>{if(conn?.open){conn.send(m);return true}return false};
+ const again=()=>{clearTimeout(timer);timer=setTimeout(link,2000)};
+ function link(){clearTimeout(timer);if(conn?.open)return;try{peer?.destroy()}catch(e){}
+  const p=peer=new Peer(undefined,OPT);
+  const fail=t=>{if(p!==peer)return;state=t;show();again()};
+  p.on('open',()=>{const c=conn=p.connect(PRE+code,{reliable:true});const to=setTimeout(()=>{if(!c.open)fail('Das Dashboard antwortet noch nicht. Ich versuche es weiter.')},9000);
+   c.on('open',()=>{clearTimeout(to);state='';seenAt=Date.now();if(G.in===code)say({k:'join',id:G.id,n:G.n});show()});
+   c.on('data',d=>{seenAt=Date.now();if(d?.k==='st'){v=d;if(d.rid!==rid){rid=d.rid;edit=false;tip=d.tip||{y:'',a:'',t:''}}show()}else if(d?.k==='out'){G.in='';keep();v=null;show()}});
+   c.on('close',()=>fail('Verbindung verloren. Ich verbinde neu.'));c.on('error',()=>fail('Verbindung verloren. Ich verbinde neu.'))});
+  p.on('error',e=>fail(e.type==='peer-unavailable'?'Das Dashboard ist gerade nicht offen. Ich versuche es weiter.':'Keine Verbindung. Ich versuche es weiter.'));
+ }
+ let last='';
+ function show(){let h;const typing=/INPUT/.test(document.activeElement?.tagName);
+  const st=state?`<div class="msg" role="status">${state}</div>`:'';
+  if(G.in!==code)h=hero(LION,'Mitraten','Gib deinen Namen ein und rate auf diesem Handy mit.')+`<div class="w">${st}<label for="nm">Dein Name</label><input id="nm" maxlength="18" value="${esc(G.n)}" autocomplete="off"><button class="btn pri" data-a="join">Mitspielen</button></div>`;
+  else if(!v)h=hero(LION,'Hallo '+esc(G.n),state||'Verbinde …','',1);
+  else if(v.ph==='lobby')h=hero(LION,'Du bist dabei, '+esc(v.me.n),'Gleich geht es los. Lass diese Seite offen.','',1)+`<div class="w">${st}</div>`;
+  else if(v.ph==='guess')h=v.tip&&!edit?hero(LION,'Tipp ist drin',`${v.done} von ${v.all} haben getippt.`,'<button class="btn gh" data-a="edit">Tipp ändern</button>',1)+`<div class="w">${st}<h3>Dein Tipp</h3><p>${esc(v.tip.y||'Kein Jahr')}, ${esc(v.tip.a||'kein Interpret')}, ${esc(v.tip.t||'kein Titel')}</p></div>`:`<div class="w">${st}<p class="small" style="margin-top:16px">Lied ${+v.r} von ${+v.total}</p>${form(v.me.n,tip)}</div>`;
+  else if(v.ph==='result')h=hero(+v.sol.y,esc(v.sol.t),esc(v.sol.a))+`<div class="w">${st}<div class="msg">+${+v.got} Punkte. ${esc(offT(+(v.tip?.y||0),+v.sol.y))}${v.ba?', Interpret richtig':''}${v.bt?', Titel richtig':''}</div><h3>Zwischenstand</h3>${board(v.board)}</div>`;
+  else h=hero(+v.me.rank+'.',v.me.rank===1?'Gewonnen!':'Platz '+ +v.me.rank,`Du hast ${+v.me.pts} Punkte.`,'',1)+`<div class="w">${st}<h3>Endstand</h3>${board(v.board)}<p class="small">Für das nächste Spiel einfach auf dieser Seite bleiben.</p></div>`;
+  const sig=h.replace(/ value="[^"]*"/g,'');if(sig===last)return;
+  const foc=typing&&document.activeElement.id;last=sig;$('app').innerHTML=h;if(foc&&$(foc)){const e=$(foc);e.focus();e.setSelectionRange?.(e.value.length,e.value.length)}else if(!typing)scrollTo(0,0)}
+ const join=()=>{const n=$('nm').value.trim();if(!n)return;G.n=n;G.in=code;keep();wake();say({k:'join',id:G.id,n});last='';show()};
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='join')join();if(a==='edit'){edit=true;tip={...v.tip};show()}
+  if(a==='tip'){const y=tip.y.trim();if(badYear(y)){$('gm').textContent='Bitte das Jahr vierstellig eintragen, zum Beispiel 1987.';return}if(!say({k:'tip',rid,y,a:tip.a,t:tip.t})){$('gm').textContent='Gerade keine Verbindung. Gleich noch einmal probieren.';return}edit=false;document.activeElement?.blur()}});
+ document.addEventListener('input',e=>{const g=e.target.dataset.g;if(g)tip[g]=e.target.value;if(e.target.id==='nm')G.n=e.target.value});
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')join()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(G.in===code)wake();if(!conn?.open)link();else say({k:'hi',id:G.id})}});
+ setInterval(()=>{if(conn?.open){say({k:'hi',id:G.id});if(Date.now()-seenAt>14000){conn.close();state='Verbindung verloren. Ich verbinde neu.';show();again()}}},5000);
+ show();link();
+}
+
+function host(){
+ let SONGS=[],conns={},peer=null,net='Verbinde …',note='',busy=false,rec=null,imp='';
+ const fresh=()=>({ph:'setup',tab:'spiel',code:'',rounds:10,lang:'alle',dec:[],gen:[],mix:null,wish:'',seen:[],own:[],P:[],cur:null,next:null,loc:'',lt:{y:'',a:'',t:''},G:{},R:1,rid:'',log:[],hist:[],msg:'',gid:'',games:[],ask:'',add:''});
+ const S=Object.assign(fresh(),store.get('hj.host'));const save=()=>store.set('hj.host',S);
+ const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',mk=()=>[...Array(5)].map(()=>AB[Math.floor(Math.random()*AB.length)]).join('');if(!S.code)S.code=mk();
+ const DEC=[[1950,'Bis 1969'],[1970,'70er'],[1980,'80er'],[1990,'90er'],[2000,'2000er'],[2010,'2010er'],[2020,'Ab 2020']],dec=y=>y<1970?1950:Math.min(2020,Math.floor(y/10)*10);
+const GEN=[['p','Pop'],['r','Rock'],['d','Disco und Dance'],['h','Hip-Hop'],['s','Schlager']];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nm=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/\(.*?\)/g,m=>s.trim().startsWith('(')?m:'').normalize('NFKD').replace(/[^a-z0-9]/g,'');
+const lev=(a,b)=>{let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(r[j]+1,n[j-1]+1,r[j-1]+(a[i-1]===b[j-1]?0:1));r=n}return r[b.length]};
+const hit=(g,w)=>{g=nm(g);const one=x=>{x=nm(x);return x.length>0&&(lev(g,x)<=Math.floor(x.length/4)||g.length>=4&&x.includes(g)||x.length>=4&&g.includes(x))};return g.length>0&&[w,...w.split(' & ')].some(one)};
+
+ const key=s=>nm(s.t)+'|'+nm(s.a.split(/ & |, | feat/)[0]);
+ const every=()=>{const m=new Map();for(const s of SONGS.concat(S.own))if(!m.has(key(s)))m.set(key(s),s);return [...m.values()]};
+ const pool=()=>S.mix?S.mix.songs:every().filter(s=>(S.lang==='alle'||s.o||(S.lang==='de')===(s.l==='d'))&&(!S.gen.length||s.o||S.gen.includes(s.k))&&(!S.dec.length||S.dec.includes(dec(s.y))));
+ const left=()=>{const x=new Set(S.seen);return pool().filter(s=>!x.has(key(s)))};
+ const song=()=>S.cur,yp=y=>y?Math.max(0,5-Math.abs(y-S.cur.y)):0,none={y:'',a:'',t:'',ba:false,bt:false},tipOf=p=>S.G[p.id]||none,gp=g=>yp(+g.y)+(g.ba?2:0)+(g.bt?2:0);
+ const running=()=>S.ph==='guess'||S.ph==='result';
+ const take=()=>{let l=left();S.msg='';if(!l.length){const x=new Set(S.seen);l=every().filter(s=>!x.has(key(s)));if(l.length)S.msg='Diese Auswahl ist komplett durchgespielt. Jetzt kommen Lieder aus allen Genres.';else{S.seen=S.cur?[key(S.cur)]:[];l=left();if(!l.length)l=every();S.msg='Alle Lieder waren einmal dran. Es geht von vorne los.'}}
+  const s=l[Math.floor(Math.random()*l.length)];S.cur=s;S.seen.push(key(s));S.G={};S.loc='';S.rid=S.gid+'-'+S.R+'-'+S.seen.length+'-'+Math.random().toString(36).slice(2,6)};
+ /* Musik */
+ const au=new Audio();au.preload='auto';let yt=null,ytReady=false,playing=false,tries=0;
+ const setPlay=x=>{playing=x;const b=$('pl');if(b)b.textContent=x?'Musik anhalten':'Lied abspielen';document.querySelector('.disc')?.classList.toggle('spin',x)};
+ au.onplaying=()=>{if(!au.src.startsWith('data:'))setPlay(true)};au.onpause=au.onended=()=>{if(!au.src.startsWith('data:'))setPlay(false)};au.onerror=()=>{if(au.src&&!au.src.startsWith('data:')&&S.cur&&!S.cur.x){S.cur.x=1;S.cur.v?fallback():dead()}};
+ const meta=()=>{try{navigator.mediaSession.metadata=new MediaMetadata({title:'Welches Lied ist das?',artist:'Hit-Jahrgang'})}catch(e){}};
+ const stop=()=>{au.pause();try{yt?.pauseVideo?.()}catch(e){}setPlay(false)};
+ const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+ const run=s=>{$('yt').hidden=true;if(au.src!==s.p)au.src=s.p;else if(au.ended)au.currentTime=0;meta();au.play().catch(e=>{if(e.name==='NotAllowedError')setPlay(false)})};
+ const play=()=>{const s=S.cur;if(!s)return;if(s.p)return run(s);if(s.x)return fallback();au.src=SIL;au.play().catch(()=>{});const b=$('pl');if(b)b.textContent='Lied wird geladen …';
+  itunes(s.a+' '+s.t,15,true).then(l=>{if(S.cur!==s)return;const m=l.find(x=>x.previewUrl&&!junk.test(x.trackName+' '+x.artistName+' '+(x.collectionName||''))&&hit(s.t,x.trackName)&&hit(s.a.split(/ & |, /)[0],x.artistName));if(m){s.p=m.previewUrl;s.u=m.trackViewUrl;save();if(S.ph==='guess'||S.ph==='result')run(s)}else{s.x=1;fallback()}},()=>{if(S.cur===s){s.x=1;fallback()}})};
+ const dead=()=>{if(S.ph==='guess'&&tries++<8){take();S.msg='Ein Lied war nicht abspielbar und wurde ersetzt.';draw();play()}};
+ function fallback(){const s=S.cur;if(!s.v)return dead();$('yt').hidden=false;const go=()=>{yt.loadVideoById(s.v);yt.playVideo()};if(ytReady)return go();if(yt)return;
+  yt={};window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,rel:0},events:{onReady:()=>{ytReady=true;yt.loadVideoById(S.cur.v)},onError:dead,onStateChange:e=>setPlay(e.data===1)}})};
+  const c=document.createElement('script');c.src='https://www.youtube.com/iframe_api';c.onerror=()=>{yt=null;dead()};document.head.append(c)}
+ /* Netz */
+ const ranked=()=>S.P.slice().sort((a,b)=>b.pts-a.pts),rank=p=>1+S.P.filter(x=>x.pts>p.pts).length;
+ const view=p=>{const g=S.G[p.id],o={k:'st',ph:S.ph==='setup'?'lobby':S.ph,rid:S.rid,r:S.R,total:S.rounds,done:Object.keys(S.G).length,all:S.P.length,me:{n:p.n,pts:p.pts,rank:rank(p)},tip:g?{y:g.y,a:g.a,t:g.t}:null};
+  if(S.ph==='result'||S.ph==='end')o.board=ranked().map(x=>[x.n,x.pts]);if(S.ph==='result'){o.sol={y:S.cur.y,t:S.cur.t,a:S.cur.a};const x=tipOf(p);o.got=gp(x);o.ba=x.ba;o.bt=x.bt}return o};
+ const cast=()=>{for(const p of S.P){const c=conns[p.id];if(c?.open)try{c.send(view(p))}catch(e){}}};
+ const name=(n,i)=>{n=String(n||'').trim().slice(0,18)||'Gast';let m=n,k=2;while(S.P.some(p=>p.id!==i&&p.n.toLowerCase()===m.toLowerCase()))m=n.slice(0,16)+' '+k++;return m};
+ const setTip=(p,d)=>{const y=String(d.y||'').trim().slice(0,4),a=String(d.a||'').slice(0,80),t=String(d.t||'').slice(0,80);if(badYear(y))return;S.G[p.id]={y,a,t,ba:hit(a,S.cur.a),bt:hit(t,S.cur.t)}};
+ const soft=()=>{save();cast();const e=document.activeElement;if(/INPUT|TEXTAREA/.test(e?.tagName)){const q=$('live');if(q)q.innerHTML=S.ph==='guess'?who():S.ph==='setup'?folk():'';const r=$('rv');if(r)r.textContent=rvText();if($('go'))$('go').disabled=!can()}else draw(0,1)};
+ let upT=0;
+ function up(){clearTimeout(upT);try{peer?.destroy()}catch(e){}const p=peer=new Peer(PRE+S.code,OPT);const lost=(t,ms)=>{if(p!==peer)return;net=t;netShow();clearTimeout(upT);upT=setTimeout(up,ms)};
+  p.on('open',()=>{net='';netShow()});p.on('disconnected',()=>{if(p===peer&&!p.destroyed)setTimeout(()=>{try{if(p===peer&&p.disconnected&&!p.destroyed)p.reconnect()}catch(e){}},1500)});
+  p.on('error',e=>{if(['network','server-error','socket-error','socket-closed','unavailable-id'].includes(e.type))lost(e.type==='unavailable-id'?'Raum wird wieder geöffnet …':'Keine Verbindung ins Internet. Ich versuche es weiter.',4000);else if(e.type==='browser-incompatible'){net='Dieser Browser unterstützt keine Handys als Mitspieler. Nimm Chrome oder Safari.';netShow()}});
+  p.on('connection',c=>{let me='';c.on('data',d=>{if(!d||typeof d!=='object')return;
+   if(d.k==='join'&&typeof d.id==='string'&&/^g[a-z0-9]{5,40}$/.test(d.id)){me=d.id;let q=S.P.find(x=>x.id===me);if(!q){if(S.P.length>=30)return;q={id:me,n:name(d.n,me),pts:0};S.P.push(q)}else if(S.ph==='setup')q.n=name(d.n,me);if(conns[me]&&conns[me]!==c)try{conns[me].close()}catch(e){}conns[me]=c;soft();return}
+   const q=me&&S.P.find(x=>x.id===me);if(d.k==='hi'){if(me&&!q)c.send({k:'out'});else if(q)c.send(view(q));else c.send({k:'yo'});return}
+   if(d.k==='tip'&&q&&S.ph==='guess'&&d.rid===S.rid){setTip(q,d);soft()}});
+   const gone=()=>{if(me&&conns[me]===c){delete conns[me];soft()}};c.on('close',gone);c.on('error',gone)})}
+ const netShow=()=>{const e=$('net');if(e){e.textContent=net;e.hidden=!net}};
+ const url=()=>location.origin+location.pathname+'#'+S.code;
+ const qr=()=>{const q=qrcode(0,'M');q.addData(url());q.make();return `<div class="qr">${q.createSvgTag({scalable:true,margin:2})}</div>`};
+ /* Anzeige */
+ const seg=(k,o)=>`<div class="seg">${o.map(([v,t])=>`<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('')}</div>`;
+ const multi=(k,all,o)=>`<div class="seg"><button data-a="multi" data-k="${k}" data-v="" aria-pressed="${!S[k].length}">${all}</button>${o.map(([v,t])=>`<button data-a="multi" data-k="${k}" data-v="${v}" aria-pressed="${S[k].includes(v)}">${t}</button>`).join('')}</div>`;
+ const can=()=>S.P.length>=1&&pool().length>0,off=p=>!p.local&&!conns[p.id]?.open;
+ const folk=()=>S.P.length?`<div class="who">${S.P.map(p=>`<button class="${off(p)?'off':'ok'}" data-a="kick" data-v="${p.id}">${esc(p.n)}${S.ask===p.id?', entfernen?':off(p)?', getrennt':''}</button>`).join('')}</div>`:'<p class="small">Noch niemand da. Scannt den Code mit der Handykamera.</p>';
+ const who=()=>`<div class="who">${S.P.map(p=>p.local?`<button class="${S.G[p.id]?'ok':''}" data-a="loc" data-v="${p.id}">${esc(p.n)}${S.G[p.id]?' ✓':': hier tippen'}</button>`:`<span class="${S.G[p.id]?'ok':off(p)?'off':''}">${esc(p.n)}${S.G[p.id]?' ✓':off(p)?', getrennt':' überlegt'}</span>`).join('')}</div>`;
+ const rvText=()=>`Auflösen (${Object.keys(S.G).length} von ${S.P.length} getippt)`;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const music=()=>`<h3>Worauf habt ihr Bock?</h3><div class="say"><input id="wish" data-s="wish" maxlength="120" value="${esc(S.wish)}" placeholder="80er Rock, oder ABBA und Queen" aria-label="Musikwunsch">${SR?`<button class="btn" data-a="mic">${rec?'Fertig':'Sprechen'}</button>`:''}</div><button class="btn pri" data-a="wish" ${busy?'disabled':''}>${busy?'Suche läuft …':'Wunsch übernehmen'}</button><p id="wm" class="small" role="status" style="margin-top:8px">${esc(note)}</p>
+${S.mix?`<div class="msg">Wunsch-Mix: ${esc(S.mix.name)}, ${left().length} Lieder noch nicht gespielt</div><button class="btn gh" data-a="unmix">Wunsch-Mix ausschalten</button>`:`<h3>Genre und Zeit</h3>${multi('gen','Alle Genres',GEN)}${multi('dec','Alle Jahre',DEC)}${seg('lang',[['alle','Alle Sprachen'],['de','Nur deutsch'],['int','Nur international']])}<p class="small">${pool().length} Lieder in dieser Auswahl, ${left().length} davon noch nicht gespielt.</p>`}`;
+ const ranks=()=>{const m={};for(const g of S.games){const top=Math.max(...g.p.map(x=>x.s));for(const x of g.p){const k=x.n.toLowerCase(),r=m[k]??={n:x.n,s:0,g:0,w:0};r.s+=x.s;r.g++;if(x.s===top&&top>0)r.w++}}return Object.values(m).sort((a,b)=>b.s-a.s||b.w-a.w)};
+ const songlog=()=>S.log.length?`<h3>Lied für Lied</h3>${S.log.map(l=>`<div class="row" style="margin-bottom:6px"><div class="d">${l.y}</div><span>${esc(l.t)}<small>${esc(l.a)}</small><small>${l.p.map(([n,s])=>esc(n)+' +'+s).join(', ')}</small></span></div>`).join('')}`:'';
+ const local=()=>`<div class="say" style="margin-top:10px"><input id="add" data-s="add" maxlength="18" value="${esc(S.add)}" placeholder="Name ohne eigenes Handy" aria-label="Name ohne eigenes Handy"><button class="btn" data-a="addp">Dazu</button></div>`;
+ const V={
+ setup:()=>`<section class="hero"><div class="w">${qr()}<h2>Scannen und mitraten</h2><p>Kamera auf den Code halten, Namen eingeben, fertig.</p><p id="net" role="status" ${net?'':'hidden'}>${esc(net)}</p></div></section><div class="w">
+<h3>Wer ist dabei?</h3><div id="live">${folk()}</div>${local()}
+<h3>Wie viele Lieder?</h3>${seg('rounds',[[5,'5'],[10,'10'],[15,'15'],[20,'20'],[30,'30']])}${music()}
+<button id="go" class="btn pri" style="margin-top:24px" data-a="start" ${can()?'':'disabled'}>Spiel starten</button></div>`,
+ guess(){if(S.loc){const p=S.P.find(x=>x.id===S.loc);if(p)return `<div class="w">${form(p.n,S.lt)}<button class="btn gh" data-a="loc" data-v="">Abbrechen</button></div>`}
+  return hero(LION,`Lied ${S.R} von ${S.rounds}`,'Alle raten jetzt auf dem eigenen Handy.',`<button id="pl" class="btn" data-a="play">${playing?'Musik anhalten':'Lied abspielen'}</button><p id="net" role="status" ${net?'':'hidden'}>${esc(net)}</p>`,playing)+`<div class="w">${S.msg?`<div class="msg" role="status">${esc(S.msg)}</div>`:''}<h3>Wer hat schon getippt?</h3><div id="live">${who()}</div><button id="rv" class="btn pri" data-a="reveal">${rvText()}</button><button class="btn gh" data-a="swap">Anderes Lied nehmen</button><details><summary>Noch jemand will mitspielen</summary>${qr()}${local()}</details></div>`},
+ result(){const s=S.cur,q=S.P.slice().sort((a,b)=>gp(tipOf(b))-gp(tipOf(a))),ys=[s.y,...q.map(p=>+tipOf(p).y).filter(Boolean)],lo=Math.min(...ys)-2,hi=Math.max(...ys)+2,x=y=>(y-lo)/(hi-lo)*100;
+  return hero(s.y,esc(s.t),esc(s.a),`<button id="pl" class="btn gh" data-a="play">${playing?'Musik anhalten':'Lied abspielen'}</button>`)+`<div class="w"><button class="btn pri" data-a="next">${S.R>=S.rounds?'Zum Endstand':'Nächstes Lied'}</button><h3>Wie nah wart ihr dran?</h3>${q.map(p=>{const g=tipOf(p),y=+g.y;return `<div class="card"><div class="top"><b>${esc(p.n)}</b><span class="d" style="font-size:26px">+${gp(g)}</span></div>${y?`<div class="ax" aria-hidden="true"><i style="left:${Math.min(x(y),x(s.y))}%;width:${Math.abs(x(y)-x(s.y))}%"></i><u style="left:${x(s.y)}%"></u><b style="left:${x(y)}%"></b></div>`:''}<p style="font-weight:600">${y?y+': ':''}${offT(y,s.y)}</p><p class="small" style="overflow-wrap:anywhere">Interpret: ${esc(g.a||'kein Tipp')}. Titel: ${esc(g.t||'kein Tipp')}.</p><div class="seg" style="margin:8px 0 0"><button data-a="tog" data-p="${p.id}" data-k="ba" aria-pressed="${g.ba}">Interpret +2</button><button data-a="tog" data-p="${p.id}" data-k="bt" aria-pressed="${g.bt}">Titel +2</button></div></div>`}).join('')}<p class="small">Grüner Strich: richtiges Jahr. Gelber Punkt: Tipp. Falsch gewertet? Interpret oder Titel antippen.</p>
+<div class="say" style="margin-top:12px"><input id="yy" inputmode="numeric" maxlength="4" placeholder="Jahr stimmt nicht? ${s.y}" aria-label="Richtiges Jahr"><button class="btn" data-a="year">Ändern</button></div>${s.u?`<p class="small"><a class="lnk" target="_blank" rel="noopener" href="${esc(s.u)}">Lied bei Apple Music</a></p>`:''}</div>`},
+ end(){const r=ranked(),w=r.filter(p=>p.pts===r[0]?.pts);return hero(r[0]?.pts??0,w.map(p=>esc(p.n)).join(' und ')+(w.length>1?' gewinnen!':' gewinnt!'),'Mit '+(r[0]?.pts??0)+' Punkten.','',1)+`<div class="w"><h3>Endstand</h3>${board(r.map(p=>[p.n,p.pts]))}<button class="btn pri" data-a="start">Noch ein Spiel, gleiche Leute</button><button class="btn gh" data-a="tab" data-v="ranking">Gesamtranking ansehen</button><button class="btn gh" data-a="new">Neu einstellen</button>${songlog()}</div>`}};
+ const T={spiel:()=>V[S.ph](),
+ punkte:()=>`<div class="w">${S.P.length?`<h3>Punktestand</h3>${board(ranked().map(p=>[p.n,p.pts]))}${running()?(S.ask==='end'?`<div class="msg bad">Spiel wirklich beenden?</div>${S.log.length?'<button class="btn pri" data-a="finish">Beenden und im Ranking werten</button>':''}<button class="btn gh" data-a="new">Beenden, nicht werten</button><button class="btn gh" data-a="ask" data-v="">Weiterspielen</button>`:'<button class="btn gh" data-a="ask" data-v="end">Spiel beenden</button>'):''}${songlog()}`:'<div class="msg">Der Punktestand erscheint, sobald jemand mitspielt.</div>'}</div>`,
+ ranking:()=>{const r=ranks();return `<div class="w"><h3>Gesamtranking</h3>${r.length?`<p class="small">Alle Spiele auf diesem Gerät zusammengezählt. Gleicher Name zählt als gleiche Person.</p><table><thead><tr><th>Name</th><th>Punkte</th><th>Siege</th><th>Spiele</th></tr></thead><tbody>${r.map((x,i)=>`<tr><td>${i+1}. ${esc(x.n)}</td><td class="d" style="font-size:22px">${x.s}</td><td>${x.w}</td><td>${x.g}</td></tr>`).join('')}</tbody></table><h3>Gespielte Spiele</h3>${S.games.slice().reverse().map(g=>`<div class="row" style="margin-bottom:6px"><span>${new Date(g.at).toLocaleString('de-DE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}<small>${g.p.slice().sort((a,b)=>b.s-a.s).map(x=>esc(x.n)+' '+x.s).join(', ')}</small></span><button class="sq" style="${S.ask===g.id?'width:auto;padding:0 12px;color:var(--red)':''}" data-a="gdel" data-v="${g.id}" aria-label="Spiel löschen">${S.ask===g.id?'Löschen?':'✕'}</button></div>`).join('')}`:'<div class="msg">Nach dem ersten beendeten Spiel steht hier das Ranking.</div>'}</div>`},
+ musik:()=>`<div class="w">${running()?'<p class="small" style="margin-top:16px">Änderungen gelten ab dem nächsten Lied.</p>':''}${music()}<h3>Eigene Musik, zum Beispiel aus Shazam</h3><p class="small">Bei Shazam auf shazam.com/myshazam die Liste als CSV herunterladen und hier auswählen. Oder Lieder einfügen, eins pro Zeile: Interpret - Titel. Jahr und Hörprobe werden automatisch gesucht.</p><label for="file">CSV-Datei</label><input id="file" type="file" accept=".csv,.txt,text/csv,text/plain"><label for="imp">Oder Liste einfügen</label><textarea id="imp"></textarea><button class="btn pri" data-a="imp" ${imp?'disabled':''}>Lieder suchen</button><p id="im" class="small" role="status" style="margin-top:8px">${esc(imp)}</p>
+<p>${every().length} Lieder insgesamt, davon ${S.own.length} eigene. ${S.seen.length} schon gespielt.</p>${S.own.length?'<button class="btn gh" data-a="ownx">Eigene Lieder entfernen</button>':''}<button class="btn gh" data-a="unsee">Gespielte Lieder wieder freigeben</button></div>`,
+ regeln:()=>`<div class="w"><h3>Vor dem Start</h3><ul><li>Dieses Gerät ist das Dashboard. Verbinde es per Bluetooth mit der Box.</li><li>Alle scannen den Code und geben ihren Namen ein.</li><li>Wer kein Handy dabei hat, wird mit Namen eingetragen und tippt am Dashboard.</li><li>Lass das Dashboard offen und den Bildschirm an.</li></ul><h3>So läuft ein Lied</h3><ol><li>Das Dashboard spielt eine Hörprobe von etwa 30 Sekunden. Titel und Jahr sind nicht zu sehen.</li><li>Alle tippen auf dem eigenen Handy Jahr, Interpret und Titel.</li><li>Am Dashboard auf „Auflösen“ tippen. Alle sehen, wie nah sie dran waren.</li></ol><h3>Punkte</h3><ul><li>Jahr genau getroffen: 5 Punkte. Pro Jahr daneben einer weniger.</li><li>Interpret richtig: 2 Punkte.</li><li>Titel richtig: 2 Punkte.</li></ul><h3>Kein Lied doppelt</h3><p>Jedes Lied kommt nur einmal, auch über mehrere Spiele hinweg. Erst wenn alle dran waren, geht es von vorne los.</p><h3>Welches Jahr zählt?</h3><p>Das Jahr der ersten Veröffentlichung. Stimmt eins nicht, lässt es sich in der Auflösung ändern, die Punkte rechnen sich dann neu aus.</p></div>`};
+ function draw(top,quiet){$('app').innerHTML=T[S.tab]();$('undo').hidden=S.tab!=='spiel'||!S.hist.length||S.ph==='setup';$('nav').innerHTML=[['spiel','Spiel'],['punkte','Punkte'],['musik','Musik'],['ranking','Ranking'],['regeln','Regeln']].map(([k,t])=>`<button data-a="tab" data-v="${k}" aria-current="${S.tab===k}">${t}</button>`).join('');save();if(!quiet)cast();if(top)scrollTo(0,0)}
+ const GK=['ph','P','cur','G','R','rid','log','msg','seen'];const snap=()=>{const o={};for(const k of GK)o[k]=S[k];S.hist.push(JSON.stringify(o));if(S.hist.length>8)S.hist.shift()};
+ const finish=()=>{S.games=S.games.filter(g=>g.id!==S.gid).concat({id:S.gid,at:Date.now(),p:S.P.map(p=>({n:p.n,s:p.pts}))});S.ph='end';S.ask='';stop();$('yt').hidden=true};
+ /* Suche bei Apple */
+ let jn=0,lastQ=0;
+ const itunes=(term,limit,now)=>one(term,limit,now).catch(()=>one(term,limit,true));const one=(term,limit=25,now)=>new Promise((ok,no)=>{const go=()=>{const f='hjcb'+jn++,c=document.createElement('script'),end=x=>{clearTimeout(t);delete window[f];c.remove();x?ok(x.results||[]):no(new Error('apple'))},t=setTimeout(()=>end(null),8000);window[f]=end;c.onerror=()=>end(null);c.src='https://itunes.apple.com/search?media=music&entity=song&country=DE&limit='+limit+'&term='+encodeURIComponent(term)+'&callback='+f;document.head.append(c)};const w=now?0:Math.max(0,lastQ+3100-Date.now());lastQ=Date.now()+w;setTimeout(go,w)});
+ const junk=/karaoke|tribute|instrumental|cover|remix|\blive\b|made famous|originally|mixed|workout|medley|sped up|slowed/i;
+ const conv=r=>{const m=new Map();for(const x of r){if(!x.previewUrl||!x.releaseDate||junk.test(x.trackName+' '+x.artistName+' '+(x.collectionName||'')))continue;const s={t:x.trackName.replace(/\s*[([-]\s*[^()[\]]*(remaster|version|edit|mix|feat\.|from )[^()[\]]*[)\]]?\s*$/i,'').trim()||x.trackName,a:x.artistName,y:+x.releaseDate.slice(0,4),p:x.previewUrl,u:x.trackViewUrl,o:1},k=key(s),old=m.get(k);if(old)old.y=Math.min(old.y,s.y);else m.set(k,s)}
+  const known=new Map(SONGS.map(s=>[key(s),s]));return [...m].map(([k,s])=>known.get(k)||s)};
+ const RX={gen:{p:/\bpop/,r:/\brock/,d:/disco|dance|techno|elektro|house/,h:/hip.?hop|\brap|deutschrap/,s:/schlager|malle|mallorca|ballermann/},dec:{1950:/50er|60er|sechziger|fünfziger|oldies/,1970:/70er|siebziger/,1980:/80er|achtziger/,1990:/90er|neunziger/,2000:/2000er|nuller/,2010:/2010er|zehner/,2020:/2020er|aktuell|neue/}};
+const local_=raw=>{let s=' '+raw.toLowerCase()+' ',found=false;const no={gen:[],dec:[]},yes={gen:[],dec:[]};
+ for(const f of ['gen','dec'])for(const k in RX[f]){const m=s.match(new RegExp('(ohne|kein\\w*|nicht)\\s+(?:\\w+\\s+)?(?:'+RX[f][k].source+')'));if(m){no[f].push(k);s=s.replace(m[0],' ')}else if(RX[f][k].test(s))yes[f].push(k)}
+ const r={};for(const f of ['gen','dec']){let v=yes[f];if(!v.length&&no[f].length)v=Object.keys(RX[f]).filter(k=>!no[f].includes(k));if(v.length){r[f]=f==='dec'?v.map(Number):v;found=true}}
+ if(/deutsch/.test(s)){r.lang='de';found=true}else if(/international|englisch/.test(s)){r.lang='int';found=true}
+ if(!found&&/\balles\b|gemischt|egal/.test(s)){r.gen=[];r.dec=[];r.lang='alle';found=true}
+ let rest=s;for(const f of ['gen','dec'])for(const k in RX[f])rest=rest.replace(new RegExp('\\S*(?:'+RX[f][k].source+')\\S*','g'),' ');
+ rest=rest.replace(/[^\wäöüß]+/g,' ').split(' ').filter(w=>w&&!/^(und|oder|nur|mal|bitte|jetzt|mehr|musik|lieder|songs?|aus|den|die|der|das|wir|haben|bock|auf|spiel\w*|mach\w*|ein|eine|bisschen|wollen|will|hits?|alles|gemischt|egal|deutsch\w*|international\w*|englisch\w*|ohne|kein\w*|nicht|von|mit|jahre\w*)$/.test(w));
+ return found?{r,clean:!rest.length}:null};
+
+ const wish=async()=>{const w=S.wish.trim();if(!w||busy)return;const l=local_(w);
+  if(l&&(l.clean||l.r.gen||l.r.dec)){const old={gen:S.gen,dec:S.dec,lang:S.lang,mix:S.mix};Object.assign(S,{gen:[],dec:[],lang:'alle',mix:null},l.r);if(!pool().length){Object.assign(S,old);note='Dazu gibt es keine Lieder. Beschreibt es etwas weiter.'}else{note='Übernommen: '+left().length+' Lieder noch nicht gespielt.';S.wish=''}draw();return}
+  busy=true;note='';draw();const found=new Map();try{for(const q of w.split(/\s+und\s+|\s*[,;+]\s*/i).filter(Boolean).slice(0,6))for(const s of conv(await itunes(q,60)))found.set(key(s),s);
+   if(found.size<3)note='Dazu habe ich zu wenig gefunden. Nennt einen Interpreten, ein Genre oder ein Jahrzehnt.';else{S.mix={name:w.slice(0,40),songs:[...found.values()]};S.wish='';note='Euer Mix ist drin. Jahre kommen hier automatisch von Apple.'}}catch(e){note='Die Suche hat gerade nicht geklappt. Versucht es gleich noch einmal.'}
+  busy=false;S.loc?save():draw()};
+ const parse=t=>{const rows=t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),csv=x=>[...x.matchAll(/("([^"]|"")*"|[^,]*)(,|$)/g)].map(m=>m[1].replace(/^"|"$/g,'').replace(/""/g,'"'));
+  const h=rows.findIndex(r=>/title/i.test(r)&&/artist/i.test(r)&&r.includes(','));if(h>=0){const c=csv(rows[h]).map(x=>x.toLowerCase().trim()),i=c.findIndex(x=>/title|track name/.test(x)),j=c.findIndex(x=>/artist/.test(x));return rows.slice(h+1).map(r=>{const v=csv(r);return [v[j],v[i]]}).filter(x=>x[0]&&x[1])}
+  return rows.map(r=>{const m=r.split(/\s+[-–—]\s+/);return m.length>1?[m[0],m.slice(1).join(' ')]:null}).filter(Boolean)};
+ const importer=async t=>{if(imp)return;const l=parse(t).slice(0,150);const tell=x=>{imp=x;const e=$('im');if(e)e.textContent=x};if(!l.length){const e=$('im');if(e)e.textContent='Ich habe keine Lieder erkannt. Schreibt sie als „Interpret - Titel“, eins pro Zeile.';return}
+  let n=0,miss=0,i=0;for(const [a,b] of l){tell(`${++i} von ${l.length} gesucht, ${n} gefunden. Ihr könnt nebenbei spielen.`);try{const s=conv(await itunes(a+' '+b,15)).find(s=>hit(b,s.t)&&hit(a.split(/,|&| feat/i)[0],s.a));if(!s)miss++;else if(!every().some(x=>key(x)===key(s))){S.own.push(s);n++;save()}else n++}catch(e){miss++}}
+  imp='';const m=`Fertig: ${n} Lieder gefunden${miss?', '+miss+' nicht':''}.`;if(S.tab==='musik')draw();const e=$('im');if(e)e.textContent=m};
+ const A={
+ tab(d){S.tab=d.v;S.ask='';note='';return 1},set(d){S[d.k]=d.k==='rounds'?+d.v:d.v},
+ multi(d){const v=d.k==='dec'?+d.v:d.v,a=S[d.k];S[d.k]=!d.v?[]:a.includes(v)?a.filter(x=>x!==v):a.concat(v)},
+ unmix(){S.mix=null;note=''},wish(){wish();return 'stay'},
+ mic(){if(rec){rec.stop();return 'stay'}const r=new SR();r.lang='de-DE';r.interimResults=true;r.onresult=e=>{S.wish=[...e.results].map(x=>x[0].transcript).join(' ').slice(0,120);if($('wish'))$('wish').value=S.wish};r.onend=()=>{rec=null;S.wish.trim()?wish():draw()};r.onerror=()=>{note='Das Mikrofon geht gerade nicht. Tippt den Wunsch ein.'};try{r.start();rec=r}catch(e){}},
+ addp(){const n=S.add.trim();if(!n)return;S.P.push({id:'l'+Date.now().toString(36),n:name(n,''),pts:0,local:true});S.add=''},
+ kick(d){if(S.ask!==d.v){S.ask=d.v;return}const c=conns[d.v];S.P=S.P.filter(p=>p.id!==d.v);S.ask='';if(c){try{c.send({k:'out'})}catch(e){}delete conns[d.v]}},
+ start(){if(!can())return;for(const p of S.P)p.pts=0;Object.assign(S,{R:1,log:[],hist:[],ask:'',ph:'guess',tab:'spiel',gid:'s'+Date.now()});tries=0;take();wake();play();return 1},
+ play(){playing?stop():play();return 'stay'},
+ loc(d){S.loc=d.v;const g=S.G[d.v];S.lt=g?{y:g.y,a:g.a,t:g.t}:{y:'',a:'',t:''};return 1},
+ tip(){if(badYear(S.lt.y.trim())){$('gm').textContent='Bitte das Jahr vierstellig eintragen, zum Beispiel 1987.';return 'stay'}const p=S.P.find(x=>x.id===S.loc);if(p)setTip(p,S.lt);S.loc='';return 1},
+ swap(){snap();take();tries=0;play();return 1},reveal(){snap();S.ph='result';S.loc='';return 1},
+ tog(d){const g=S.G[d.p]||(S.G[d.p]={...none});g[d.k]=!g[d.k]},
+ year(){const y=$('yy').value.trim();if(!/^(19|20)\d\d$/.test(y))return 'stay';S.cur={...S.cur,y:+y};if(!S.own.some(s=>key(s)===key(S.cur)))S.fix={...S.fix,[key(S.cur)]:+y}},
+ next(){snap();const s=S.cur,p=S.P.map(x=>[x.n,gp(tipOf(x))]);S.P=S.P.map(x=>({...x,pts:x.pts+gp(tipOf(x))}));S.log.unshift({t:s.t,a:s.a,y:s.y,p});if(S.R>=S.rounds){finish();return 1}stop();S.R++;S.ph='guess';tries=0;take();play();return 1},
+ finish(){snap();finish();S.tab='spiel';return 1},ask(d){S.ask=d.v},
+ new(){stop();$('yt').hidden=true;for(const p of S.P)p.pts=0;Object.assign(S,{ph:'setup',tab:'spiel',log:[],hist:[],ask:'',G:{}});return 1},
+ undo(){const o=JSON.parse(S.hist.pop()),now=S.P;if(S.ph==='end')S.games=S.games.filter(g=>g.id!==S.gid);const seen=S.seen;Object.assign(S,o);S.seen=[...new Set(o.seen.concat(seen))];for(const p of now)if(!S.P.some(x=>x.id===p.id))S.P.push({...p,pts:0});stop();return 1},
+ gdel(d){if(S.ask!==d.v){S.ask=d.v;return}S.ask='';S.games=S.games.filter(g=>g.id!==d.v)},
+ imp(){importer($('imp').value);return 'stay'},ownx(){S.own=[]},unsee(){S.seen=running()&&S.cur?[key(S.cur)]:[]}};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const r=A[b.dataset.a](b.dataset);if(r!=='stay')draw(r===1)});
+ document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='wish')wish();if(e.target.id==='add'){A.addp();draw();$('add')?.focus()}});
+ document.addEventListener('input',e=>{const d=e.target.dataset;if(d.s)S[d.s]=e.target.value;if(d.g)S.lt[d.g]=e.target.value;save()});
+ document.addEventListener('change',async e=>{if(e.target.id==='file'&&e.target.files[0])importer(await e.target.files[0].text())});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running())wake()});
+ draw();up();
+ fetch('songs.json').then(r=>r.json()).then(l=>{SONGS=l.map(s=>S.fix?.[key(s)]?{...s,y:S.fix[key(s)]}:s);soft()}).catch(()=>{note='Die Liederliste konnte nicht geladen werden. Seite neu laden.';draw()});
+}
+}
+</script></body></html>
