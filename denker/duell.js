@@ -28,7 +28,7 @@ function punkte(f,sp,T,P,A,D,dr){ /* Punkte einer Frage: P Spielende, A Antworte
   if(fa&&sp==='risiko'){r.t.push(['Risiko',-10]);s-=10}if(fa&&D[r.u]){r.t.push(['Verdoppeln ging schief',-10]);s-=10}r.p=s}
  return o}
 /* Fragen, die niemand im Raum kennt, zuerst. Fragen aus der eigenen Redaktion (o) kommen nur selten, das wäre sonst unfair */
-function auswahl(){const g=new Map(F.map(f=>[f,R.P.filter(p=>p.seen?.includes(f.i)).length*10+(R.alt.includes(f.i)?100:0)+(f.o&&Math.random()>.12?35:0)])),art=R.th==='mix'?mix([...'zdgwtlmj']).concat(mix([...'zdgwtl'])):[R.th],L=[],re=R.mode==='reihum',U=re?mix(R.P.map(p=>p.u)):[''];
+function auswahl(){const g=new Map(F.map(f=>[f,R.P.filter(p=>p.seen?.includes(f.i)).length*10+(R.alt.includes(f.i)?100:0)+(f.o&&Math.random()>.12?35:0)])),art=R.th==='mix'?mix([...'hhzdgwtlmj']).concat(mix([...'hzdgwtl'])):[R.th],L=[],re=R.mode==='reihum',U=re?mix(R.P.map(p=>p.u)):[''];
  for(let n=0;n<R.N;n++){const k=art[n%art.length],sp=n===R.N-1?'finale':n%3===2?['doppelt','blitz','risiko'][Math.random()*3|0]:'';let h=null;
   if(F.filter(f=>f.k===k).length-L.filter(l=>B[l.i].k===k).length<U.length)break;
   for(const u of U){const c=mix(F.filter(f=>f.k===k&&!L.some(l=>l.i===f.i))).sort((a,b)=>g.get(a)-g.get(b)+(h===null?0:(!!a.h!==h)*20-(!!b.h!==h)*20))[0];h=!!c.h;L.push({i:c.i,a:ant(c),sp,u})}}for(const l of L.slice(-U.length))l.sp='finale';return L}

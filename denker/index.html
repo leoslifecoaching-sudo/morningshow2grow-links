@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="stand" content="10c7639cff|01.01.2027, 18:41 Uhr"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="de"><head><meta charset="utf-8"><meta name="stand" content="2baa986db4|01.01.2027, 20:23 Uhr"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>if(!navigator.standalone&&!matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches)location.replace("/hustlebro/denker/"+location.hash)</script><meta name="robots" content="noindex"><title>Spielefabrik Denker-Quiz</title><meta name="description" content="Wer weiß mehr über Denker, Zitate und die Welt? Allein oder live gegen Freunde."><meta property="og:title" content="Spielefabrik Denker-Quiz"><meta property="og:description" content="Wer weiß mehr über Denker, Zitate und die Welt? Allein oder live gegen Freunde."><meta property="og:image" content="https://morningshow2grow.eu/denker/app-512.png"><link rel="icon" href="app-180.png"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="app-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spielefabrik"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#e8e4da">
 <style>@font-face{font-family:Anton;font-display:swap;src:url(/fonts/anton-latin.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2")}
 :root{color-scheme:light;--bg:#dedad0;--card:#f0ece3;--top:#e8e4da;--line:#c4beb0;--soft:#d3d3c3;--mute:#4c544d;--ink:#1c231f;--gt:#075c33;--g:#0a6b3c;--acc:#f2c230;--red:#a8281b}
@@ -46,7 +46,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid va
 <nav id="nav"><button data-v="start">Allein</button><button data-v="freunde">Freunde</button><button data-v="samm">Gemerkt</button><button data-v="punkte">Punkte</button></nav>
 <script>
 const $=s=>document.querySelector(s),A=$('#app'),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TH={z:['Von wem ist das?','Zitate und woher sie wirklich kommen'],d:['Die Denker','Wer dachte was, und was hat es gekostet?'],g:['Geschichte','Momente, die etwas verändert haben'],w:['Wissen und Natur','Weltall, Körper, Erde, Erfindungen'],t:['Technik und Erfindungen','Vom Buchdruck bis zur Genschere'],l:['Bücher, Kunst und Musik','Dichter, Maler, Komponisten'],m:['Mythos oder wahr?','Was viele glauben, und was stimmt'],j:['In welchem Jahr?','Schätzen wie beim Hit-Jahrgang']};
+const TH={h:['Unsere Zeit','Internet, Sport, Filme und Weltgeschehen seit 2005'],z:['Von wem ist das?','Zitate und woher sie wirklich kommen'],d:['Die Denker','Wer dachte was, und was hat es gekostet?'],g:['Geschichte','Momente, die etwas verändert haben'],w:['Wissen und Natur','Weltall, Körper, Erde, Erfindungen'],t:['Technik und Erfindungen','Vom Buchdruck bis zur Genschere'],l:['Bücher, Kunst und Musik','Dichter, Maler, Komponisten'],m:['Mythos oder wahr?','Was viele glauben, und was stimmt'],j:['In welchem Jahr?','Schätzen wie beim Hit-Jahrgang']};
 let F=[],B={},v='start',S={p:0,n:0,r:0,se:0,be:0,q:{},m:[],t:null,ts:0};
 try{S=Object.assign(S,JSON.parse(localStorage.dq||'{}'))}catch(e){}
 const save=()=>{try{localStorage.dq=JSON.stringify(S)}catch(e){}};
@@ -56,7 +56,7 @@ const tag=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYe
 const wahl=(L,n)=>mix([...L]).map(f=>{const s=S.q[f.i];return[!s?0:s[0]?2:1,s?s[1]:0,f]}).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,n).map(x=>x[2]);
 const ant=f=>f.k==='j'?null:f.k==='m'?['Stimmt','Mythos']:mix([...f.a]);
 function neu(art){let L;
- if(art==='tag'||art==='mix'){const n={z:2,d:1,g:1,w:1,t:1,l:2,m:1,j:1};L=mix(Object.keys(n).flatMap(k=>wahl(F.filter(f=>f.k===k),n[k])))}
+ if(art==='tag'||art==='mix'){const n={h:3,z:1,d:1,g:1,w:1,t:1,l:1,j:1};L=mix(Object.keys(n).flatMap(k=>wahl(F.filter(f=>f.k===k),n[k])))}
  else if(art==='fehler')L=wahl(F.filter(f=>S.q[f.i]&&!S.q[f.i][0]),10);else L=mix(wahl(F.filter(f=>f.k===art),10));
  if(!L.length)return neu('mix');S.c={art,tag:tag(),L:L.map(f=>({i:f.i,a:ant(f)})),n:0,p:0};S.se=0;save();zeig('spiel')}
 const cur=()=>S.c.L[S.c.n],fr=()=>B[cur().i];

@@ -22,7 +22,7 @@ function zLies(t){try{const [V1,i,P,r,b,x]=JSON.parse(new TextDecoder().decode(U
  /* Züge müssen lückenlos sein */
  const s=g.r.flatMap(r=>[r.a[0],r.a[1]]),n=s.findIndex(x=>!x);if(n>=0&&s.slice(n).some(x=>x)||!s[0]||s.length>2&&s.filter(x=>x).length<s.length-2)return null;return g}catch(e){return null}}
 const zLink=g=>location.origin+location.pathname+'#z='+zPack(g);
-function zFragen(g,k){const weg=new Set(g.r.flatMap(r=>r.q)),lauf=new Set(Object.values(S.duo).flatMap(D=>D.g.r.flatMap(r=>r.q))),art=k==='mix'?mix([...'zdgwtlmj']):[k],L=[];
+function zFragen(g,k){const weg=new Set(g.r.flatMap(r=>r.q)),lauf=new Set(Object.values(S.duo).flatMap(D=>D.g.r.flatMap(r=>r.q))),art=k==='mix'?mix(['h',...mix([...'zdgwtlmj']).slice(0,ZN-1)]):[k],L=[];
  for(let n=0;n<ZN;n++){const c=mix(F.filter(f=>f.k===art[n%art.length]&&!f.o&&!weg.has(f.i)&&!L.includes(f.i))),w=f=>(S.q[f.i]?2:0)+(lauf.has(f.i)?1:0);c.sort((a,b)=>w(a)-w(b));L.push(c[0].i)}return L}
 const gAdr=D=>D.g.b?.[1-D.me]||'';
 /* Spielstand an die andere Person schicken. m = Text der Benachrichtigung */
