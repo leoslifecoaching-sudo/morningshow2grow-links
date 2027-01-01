@@ -142,7 +142,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(D.sf)return tu({k:'set',f:D.sf,v:D.sf==='th'||D.sf==='mode'?D.sv:+D.sv});if(!f)return;
  if(f==='jahr')return wahlL(yy);if(f==='pass')return wahlL(null);if(f==='rdy'){b.disabled=true;return tu({k:'rdy',rid:W.rid})}if(f==='skip')return tu({k:'skip',rid:W.rid});if(f==='go')return tu({k:'go'});
  if(f==='zur')return zeig('live');if(f==='nein'){inv='';history.replaceState(null,'',location.pathname);return zeig('start')}
- if(f==='teil'){const u=location.origin+location.pathname+'#'+W.code;try{if(navigator.share)await navigator.share({title:'HustleBro Denker-Quiz',text:S.nm+' fordert dich zum HustleBro Denker-Quiz heraus:',url:u});else{await navigator.clipboard.writeText(u);b.textContent='Link kopiert'}}catch(x){if(x?.name!=='AbortError')b.textContent=u}return}
+ if(f==='teil'){const u=location.origin+location.pathname+'#'+W.code;try{if(navigator.share)await navigator.share({title:'Spielefabrik Denker-Quiz',text:S.nm+' fordert dich zum Denker-Quiz heraus:',url:u});else{await navigator.clipboard.writeText(u);b.textContent='Link kopiert'}}catch(x){if(x?.name!=='AbortError')b.textContent=u}return}
  const cdv=($('#cd')?.value||'').trim(),cod=t=>(t.match(/#([a-z0-9]{5})\s*$/i)?.[1]||t).toUpperCase(),zl=f==='code'&&cdv.match(/#z=([\w-]+)/);if(zl){err='';return zRein(zl[1])}
  if(!S.nm){err='Gib zuerst deinen Namen ein.';zeig(f==='neu'?'neues':'freunde');$('#nm').focus();return}
  if(f==='neu'){err='';return raum()}const c=f==='rein'?inv:cod(cdv);if(!OKC.test(c)){err='Füge den ganzen Link ein oder den Code mit 5 Zeichen vom Handy mit dem Raum.';return zeig('freunde')}err='';if(LV)ende();err='';rein(c)});

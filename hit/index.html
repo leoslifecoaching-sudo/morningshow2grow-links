@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="de"><head><meta charset="utf-8"><meta name="stand" content="6f6850b8cd|01.01.2027, 15:24 Uhr"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><title>Hit-Jahrgang</title><link rel="icon" href="loewe-gruen.png"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="app-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hit-Jahrgang"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#e8e4da">
 <style>@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(/fonts/anton-latin.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2")}
 :root{color-scheme:light dark;--g:#0B7B45;--gt:light-dark(#0B7B45,#5cc98f);--bg:light-dark(#f3f7f4,#0C1610);--card:light-dark(#fff,#14221a);--ink:light-dark(#0C1610,#eaf3ee);--mute:light-dark(#53645c,#9db3a8);--line:light-dark(#d3e0d8,#2b4035);--soft:light-dark(#e6f1ea,#1a2c22);--acc:#f2c230;--red:light-dark(#c62f21,#ff8578)}
@@ -414,4 +414,4 @@ const local_=raw=>{let s=' '+raw.toLowerCase()+' ',found=false;const no={gen:[],
  fetch('songs.json').then(r=>r.json()).then(l=>{SONGS=l.filter(s=>!(s.h<0)).map(s=>S.fix?.[key(s)]?{...s,y:S.fix[key(s)]}:s);soft()}).catch(()=>{note='Die Liederliste konnte nicht geladen werden. Seite neu laden.';draw()});
 }
 }
-</script></body></html>
+</script><script src="neu.js"></script></body></html>
