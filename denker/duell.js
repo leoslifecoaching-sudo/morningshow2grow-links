@@ -35,7 +35,7 @@ function auswahl(){const g=new Map(F.map(f=>[f,R.P.filter(p=>p.seen?.includes(f.
 /* Zeit je Fragenart: antippen kurz, Jahr einstellen länger, dazu Lesezeit und etwas mehr bei schweren Fragen */
 const zeit=(f,sp,tp)=>{const l=(f.z||'').length+f.q.length+(f.k==='j'?0:f.a.join('').length),s=({m:9,j:20}[f.k]||12)+Math.max(0,l-60)/22+(f.h?3:0);return Math.max(6,Math.round(s*(tp||R.tempo)*(sp==='blitz'?.5:1)))*1000};
 function frage(){const q=R.L[R.n];R.ph='q';R.rid=R.gid+'-'+R.n;R.A={};R.H={};R.D={};R.rdy={};R.res=null;R.T=zeit(B[q.i],q.sp);R.at=Date.now()+3500;raus()}
-function starten(){R.gid=Math.random().toString(36).slice(2,9);R.n=0;R.P=R.P.filter(an);R.P.forEach(p=>Object.assign(p,{p:0,se:0,max:0,fast:0,r:0,j:{half:1,dbl:1}}));R.alt=R.alt.slice(-80);R.L=auswahl();R.alt.push(...R.L.map(l=>l.i));frage()}
+function starten(){R.gid=Math.random().toString(36).slice(2,9);R.n=0;R.P=R.P.filter(an);R.P.forEach(p=>Object.assign(p,{p:0,se:0,max:0,fast:0,r:0,j:{half:1,dbl:1}}));R.alt=R.alt.slice(-700);R.L=auswahl();R.alt.push(...R.L.map(l=>l.i));frage()}
 const dran=()=>R.mode==='reihum'?R.L[R.n].u:'';
 function aufloesen(){const q=R.L[R.n],f=B[q.i],o=punkte(f,q.sp,R.T,R.P,R.A,R.D,dran());
  for(const r of o){const p=R.P.find(x=>x.u===r.u),v=p.p;p.p=Math.max(0,p.p+r.p);r.p=p.p-v;p.se=r.se;p.max=Math.max(p.max,r.se);if(r.ok&&(!dran()||r.u===dran())){p.r++;if(!p.fast||r.ms<p.fast)p.fast=r.ms}}
@@ -64,7 +64,7 @@ function beitritt(c,d){let u=String(d.u||'');if(!/^g[a-z0-9]{5,40}$/.test(u)||u=
  if(!p){const n=name(d.n)||'Gast',alt=R.P.find(x=>x.n.toLowerCase()===n.toLowerCase()&&!an(x));
   if(alt){for(const m of[R.A,R.H,R.D,R.rdy])if(m&&alt.u in m){m[u]=m[alt.u];delete m[alt.u]}R.res?.forEach(r=>{if(r.u===alt.u)r.u=u});R.L?.forEach(l=>{if(l.u===alt.u)l.u=u});alt.u=u;p=alt}
   else{if(R.P.length>=12){c.send({k:'voll'});return''}let m=n,i=2;while(R.P.some(x=>x.n.toLowerCase()===m.toLowerCase()))m=n+' '+i++;p={u,n:m,p:0,se:0,max:0,fast:0,r:0,j:{half:1,dbl:1}};R.P.push(p);R.res?.push({u,x:null,ms:null,ok:false,h:false,t:[],p:0})}}
- p.seen=Array.isArray(d.s)?d.s.filter(x=>typeof x==='string').slice(0,600):[];if(conns[u]&&conns[u]!==c)try{conns[u].close()}catch(e){}conns[u]=c;heard[u]=Date.now();return u}
+ p.seen=Array.isArray(d.s)?d.s.filter(x=>typeof x==='string').slice(-3000):[];if(conns[u]&&conns[u]!==c)try{conns[u].close()}catch(e){}conns[u]=c;heard[u]=Date.now();return u}
 
 /* ---------- Leitungen ---------- */
 const netz=t=>{net=t;const e=$('#net');if(e){e.textContent=t;e.hidden=!t}};
